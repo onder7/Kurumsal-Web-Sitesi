@@ -1,0 +1,241 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Sistem Ayarları{% endblock %}
+{% block page_header %}Sistem Ayarları{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <form action="/admin/settings" method="POST">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white p-0">
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-tabs border-bottom-0" id="settingsTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active py-3 px-4" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab" aria-controls="general" aria-selected="true">
+                                <i class="fas fa-globe me-2 text-primary"></i> Genel Site Ayarları
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link py-3 px-4" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="false">
+                                <i class="fas fa-map-marked-alt me-2 text-success"></i> İletişim Bilgileri
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link py-3 px-4" id="social-tab" data-bs-toggle="tab" data-bs-target="#social" type="button" role="tab" aria-controls="social" aria-selected="false">
+                                <i class="fas fa-share-alt me-2 text-info"></i> Sosyal Medya
+                            </button>
+                        </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link py-3 px-4" id="content-tab" data-bs-toggle="tab" data-bs-target="#content" type="button" role="tab" aria-controls="content" aria-selected="false">
+                                    <i class="fas fa-th-large me-2 text-primary"></i> İçerik Blokları
+                                </button>
+                            </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link py-3 px-4" id="account-tab" data-bs-toggle="tab" data-bs-target="#account" type="button" role="tab" aria-controls="account" aria-selected="false">
+                                <i class="fas fa-user-lock me-2 text-danger"></i> Yönetici Hesabı
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card-body p-4">
+                    <!-- Tab panes -->
+                    <div class="tab-content">
+                        <!-- 1. General Settings -->
+                        <div class="tab-pane fade show active" id="general" role="tabpanel" aria-labelledby="general-tab">
+                            <h5 class="card-title mb-4 text-dark font-weight-bold">Site Bilgileri ve SEO</h5>
+                            
+                            <div class="mb-3">
+                                <label for="site_title" class="form-label">Site Başlığı (Title)</label>
+                                <input type="text" class="form-control" id="site_title" name="settings[site_title]" value="{{ settings.site_title }}" required>
+                                <div class="form-text">Tarayıcı sekmesinde ve arama motorlarında görünecek ana başlık.</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="company_name" class="form-label">Resmi Şirket Unvanı</label>
+                                <input type="text" class="form-control" id="company_name" name="settings[company_name]" value="{{ settings.company_name }}" required>
+                                <div class="form-text">Faturalandırma ve yasal metinlerde görüntülenecek resmi isim.</div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="working_hours" class="form-label">Çalışma Saatleri</label>
+                                    <input type="text" class="form-control" id="working_hours" name="settings[working_hours]" value="{{ settings.working_hours }}">
+                                    <div class="form-text">Örnek: Pzt - Cmt (09:00 - 18:00)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="site_description" class="form-label">Site Açıklaması (Meta Description)</label>
+                                <textarea class="form-control" id="site_description" name="settings[site_description]" rows="3" required>{{ settings.site_description }}</textarea>
+                                <div class="form-text">Arama motorları sonuçlarında görünecek, siteyi tanıtan 150-160 karakterlik açıklama yazısı.</div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="site_keywords" class="form-label">Site Anahtar Kelimeleri (Keywords)</label>
+                                <textarea class="form-control" id="site_keywords" name="settings[site_keywords]" rows="2">{{ settings.site_keywords }}</textarea>
+                                <div class="form-text">Aralarına virgül koyarak anahtar kelimeler ekleyin. Örnek: siber güvenlik, sunucu kurulumu, yedekleme.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 2. Contact Settings -->
+                        <div class="tab-pane fade" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+                            <h5 class="card-title mb-4 text-dark font-weight-bold">Müşteri İletişim Kanalları</h5>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="phone" class="form-label">Telefon Numarası</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-phone"></i></span>
+                                        <input type="text" class="form-control" id="phone" name="settings[phone]" value="{{ settings.phone }}" required>
+                                    </div>
+                                    <div class="form-text">Örnek: +90 (212) 365 47 89</div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="email" class="form-label">E-posta Adresi</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        <input type="email" class="form-control" id="email" name="settings[email]" value="{{ settings.email }}" required>
+                                    </div>
+                                    <div class="form-text">İletişim formunun gönderileceği ve sitede gösterilecek e-posta adresi.</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Şirket Adresi</label>
+                                <textarea class="form-control" id="address" name="settings[address]" rows="3" required>{{ settings.address }}</textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="maps_link" class="form-label">Google Harita Embed URL'si (iframe src)</label>
+                                <textarea class="form-control" id="maps_link" name="settings[maps_link]" rows="3">{{ settings.maps_link }}</textarea>
+                                <div class="form-text">Google Haritalar'dan "Haritayı yerleştir" seçeneğindeki `src` özniteliğini girin.</div>
+                            </div>
+                        </div>
+                        
+                        <!-- 3. Social Media Settings -->
+                        <div class="tab-pane fade" id="social" role="tabpanel" aria-labelledby="social-tab">
+                            <h5 class="card-title mb-4 text-dark font-weight-bold">Sosyal Medya Profilleri</h5>
+                            <p class="text-muted" style="font-size: 0.9rem;">Sosyal medya linklerinizi tam URL (https://...) şeklinde giriniz. Boş bırakılan alanlar sitede görünmeyecektir.</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="facebook" class="form-label">Facebook</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text text-white" style="background-color: #3b5998;"><i class="fab fa-facebook-f"></i></span>
+                                        <input type="url" class="form-control" id="facebook" name="settings[facebook]" value="{{ settings.facebook }}" placeholder="https://facebook.com/kullanici">
+                                    </div>
+
+                                        <!-- 4. Content Blocks -->
+                                        <div class="tab-pane fade" id="content" role="tabpanel" aria-labelledby="content-tab">
+                                            <h5 class="card-title mb-4 text-dark font-weight-bold">Ana Sayfa İçerik Blokları</h5>
+                                            <p class="text-muted">Ana sayfada hangi blokların görüneceğini buradan yönetebilirsiniz. Ayrıca kahraman (hero) başlığını ve açıklamasını düzenleyebilirsiniz.</p>
+
+                                            <div class="mb-3 form-check">
+                                                <input class="form-check-input" type="checkbox" value="1" id="show_hero" name="settings[show_hero]" {% if settings.show_hero == '1' %}checked{% endif %}>
+                                                <label class="form-check-label" for="show_hero">Hero Bloğunu Göster</label>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="hero_title" class="form-label">Hero Başlığı</label>
+                                                <input type="text" class="form-control" id="hero_title" name="settings[hero_title]" value="{{ settings.hero_title }}">
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="hero_subtitle" class="form-label">Hero Açıklama</label>
+                                                <textarea class="form-control" id="hero_subtitle" name="settings[hero_subtitle]" rows="3">{{ settings.hero_subtitle }}</textarea>
+                                            </div>
+
+                                            <hr>
+
+                                            <div class="mb-3 form-check">
+                                                <input class="form-check-input" type="checkbox" value="1" id="show_features" name="settings[show_features]" {% if settings.show_features == '1' %}checked{% endif %}>
+                                                <label class="form-check-label" for="show_features">Özellikler (Features) Bloğunu Göster</label>
+                                            </div>
+
+                                            <div class="mb-3 form-check">
+                                                <input class="form-check-input" type="checkbox" value="1" id="show_about" name="settings[show_about]" {% if settings.show_about == '1' %}checked{% endif %}>
+                                                <label class="form-check-label" for="show_about">Hakkımızda (About) Bloğunu Göster</label>
+                                            </div>
+
+                                            <div class="mb-3 form-check">
+                                                <input class="form-check-input" type="checkbox" value="1" id="show_gallery" name="settings[show_gallery]" {% if settings.show_gallery == '1' %}checked{% endif %}>
+                                                <label class="form-check-label" for="show_gallery">Galeri Bloğunu Göster</label>
+                                            </div>
+
+                                            <div class="mb-3 form-check">
+                                                <input class="form-check-input" type="checkbox" value="1" id="show_choose" name="settings[show_choose]" {% if settings.show_choose == '1' %}checked{% endif %}>
+                                                <label class="form-check-label" for="show_choose">Neden Biz? (Choose) Bloğunu Göster</label>
+                                            </div>
+
+                                            <div class="mb-3 form-check">
+                                                <input class="form-check-input" type="checkbox" value="1" id="show_counter" name="settings[show_counter]" {% if settings.show_counter == '1' %}checked{% endif %}>
+                                                <label class="form-check-label" for="show_counter">Sayaç (Counter) Bloğunu Göster</label>
+                                            </div>
+
+                                        </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="twitter" class="form-label">Twitter / X</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text text-white bg-dark"><i class="fab fa-x-twitter"></i></span>
+                                        <input type="url" class="form-control" id="twitter" name="settings[twitter]" value="{{ settings.twitter }}" placeholder="https://twitter.com/kullanici">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="instagram" class="form-label">Instagram</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text text-white" style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);"><i class="fab fa-instagram"></i></span>
+                                        <input type="url" class="form-control" id="instagram" name="settings[instagram]" value="{{ settings.instagram }}" placeholder="https://instagram.com/kullanici">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="linkedin" class="form-label">LinkedIn</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text text-white" style="background-color: #0077b5;"><i class="fab fa-linkedin-in"></i></span>
+                                        <input type="url" class="form-control" id="linkedin" name="settings[linkedin]" value="{{ settings.linkedin }}" placeholder="https://linkedin.com/company/sirket">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 4. Admin Account Settings -->
+                        <div class="tab-pane fade" id="account" role="tabpanel" aria-labelledby="account-tab">
+                            <h5 class="card-title mb-4 text-dark font-weight-bold">Yönetici Bilgilerini Güncelle</h5>
+                            <p class="text-muted" style="font-size: 0.9rem;">Panelle giriş yaptığınız e-posta adresinizi ve şifrenizi buradan değiştirebilirsiniz. Şifrenizi değiştirmek istemiyorsanız şifre alanını boş bırakın.</p>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="admin_email" class="form-label">Yönetici E-posta Adresi</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope-open-text"></i></span>
+                                        <input type="email" class="form-control" id="admin_email" name="admin_email" value="{{ admin_email }}" placeholder="Yeni e-posta adresi">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="admin_password" class="form-label">Yeni Şifre (En az 6 karakter)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-key"></i></span>
+                                        <input type="password" class="form-control" id="admin_password" name="admin_password" placeholder="Yeni şifrenizi girin (değiştirmeyecekseniz boş bırakın)">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-light p-4 d-flex justify-content-end">
+                    <button type="reset" class="btn btn-outline-secondary me-2">Değişiklikleri Sıfırla</button>
+                    <button type="submit" class="btn btn-primary px-4"><i class="fas fa-save me-2"></i> Ayarları Kaydet</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -2,6 +2,7 @@
 
 {% block content %}
 <!-- hero slider -->
+{% if settings.show_hero is not defined or settings.show_hero != '0' %}
 <div class="hero-section">
  <div class="hero-slider owl-carousel owl-theme">
   <div class="hero-single" style="background: url(/assets/img/bg.jpg)">
@@ -65,7 +66,9 @@
  </div>
 </div>
 <!-- hero slider end -->
+{% endif %}
 
+{% if settings.show_features is not defined or settings.show_features != '0' %}
 <!-- feature area -->
 <div class="feature-area pt-120">
  <div class="container">
@@ -110,7 +113,9 @@
  </div>
 </div>
 <!-- feature area end -->
+{% endif %}
 
+{% if settings.show_about is not defined or settings.show_about != '0' %}
 <!-- about area -->
 <div class="about-area py-120">
  <div class="container">
@@ -181,9 +186,11 @@
  </div>
 </div>
 <!-- about area end -->
+{% endif %}
 
 <!-- service-area removed per request -->
 
+{% if settings.show_gallery is not defined or settings.show_gallery != '0' %}
 <!-- video area -->
 <div class="video-area py-100">
  <div class="container">
@@ -222,7 +229,9 @@
  </div>
 </div>
 <!-- video area end -->
+{% endif %}
 
+{% if settings.show_choose is not defined or settings.show_choose != '0' %}
 <!-- choose area -->
 <div class="choose-area py-120">
  <div class="container">
@@ -287,9 +296,11 @@
  </div>
 </div>
 <!-- choose area end -->
+{% endif %}
 
 <!-- cta-area removed per request -->
 
+{% if settings.show_counter is not defined or settings.show_counter != '0' %}
 <!-- counter area -->
 <div class="counter-area">
  <div class="container">
@@ -344,6 +355,7 @@
  </div>
 </div>
 <!-- counter area end -->
+{% endif %}
 
 <!-- photo gallery area -->
 <div class="gallery-area py-120">
@@ -403,79 +415,7 @@
 </div>
 <!-- gallery-area end -->
 
-<!-- team-area -->
-<div class="team-area bg pt-80 pb-20">
- <div class="container">
-  <div class="row">
-   <div class="col-lg-6 mx-auto wow fadeInDown" data-wow-delay=".25s" data-wow-duration="1s">
-    <div class="site-heading text-center">
-     <span class="site-title-tagline">
-      <i class="fas fa-bring-forward"></i> Ekibimiz
-     </span>
-     <h2 class="site-title">
-      Sertifikalı Sistem & Güvenlik <span>Mühendislerimiz</span>
-     </h2>
-     <div class="heading-divider"></div>
-    </div>
-   </div>
-  </div>
-  <div class="row mt-5">
-   <div class="col-md-6 col-lg-3">
-    <div class="team-item wow fadeInUp" data-wow-delay=".25s" data-wow-duration="1s">
-     <div class="team-img">
-      <img alt="thumb" src="/assets/img/01_4.jpg"/>
-     </div>
-     <div class="team-content">
-      <div class="team-bio">
-       <h5>Önder L.</h5>
-       <span>Kurucu & Sistem Mimarı</span>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div class="col-md-6 col-lg-3">
-    <div class="team-item wow fadeInUp" data-wow-delay=".50s" data-wow-duration="1s">
-     <div class="team-img">
-      <img alt="thumb" src="/assets/img/02_3.jpg"/>
-     </div>
-     <div class="team-content">
-      <div class="team-bio">
-       <h5>Ahmet Yılmaz</h5>
-       <span>Siber Güvenlik Mühendisi</span>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div class="col-md-6 col-lg-3">
-    <div class="team-item wow fadeInUp" data-wow-delay=".75s" data-wow-duration="1s">
-     <div class="team-img">
-      <img alt="thumb" src="/assets/img/03_1.jpg"/>
-     </div>
-     <div class="team-content">
-      <div class="team-bio">
-       <h5>Merve Kaya</h5>
-       <span>Bulut Altyapı Uzmanı</span>
-      </div>
-     </div>
-    </div>
-   </div>
-   <div class="col-md-6 col-lg-3">
-    <div class="team-item wow fadeInUp" data-wow-delay="1s" data-wow-duration="1s">
-     <div class="team-img">
-      <img alt="thumb" src="/assets/img/04_1.jpg"/>
-     </div>
-     <div class="team-content">
-      <div class="team-bio">
-       <h5>Can Demir</h5>
-       <span>Ağ Entegrasyon Lideri</span>
-      </div>
-     </div>
-    </div>
-   </div>
-  </div>
- </div>
-</div>
-<!-- team-area end -->
+<!-- team-area removed per request -->
 
 <!-- faq area -->
 <div class="faq-area py-120">

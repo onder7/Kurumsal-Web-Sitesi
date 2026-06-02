@@ -1,0 +1,163 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}{{ action_title }} - Yönetim Paneli{% endblock %}
+{% block page_header %}{{ action_title }}{% endblock %}
+
+{% block styles %}
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs5.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="/admin/products" class="btn btn-outline-secondary btn-sm">
+        <i class="fas fa-arrow-left me-1"></i> Ürünlere Dön
+    </a>
+</div>
+
+<form method="POST"
+      action="{% if product is defined %}/admin/products/{{ product.id }}/edit{% else %}/admin/products/create{% endif %}"
+      enctype="multipart/form-data">
+
+    <div class="row g-4">
+        {# Sol kolon #}
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header fw-semibold"><i class="fas fa-boxes me-2 text-primary"></i> Ürün Bilgileri</div>
+                <div class="card-body p-4">
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-8">
+                            <label class="form-label fw-semibold">Ürün/Çözüm Adı <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="name"
+                                   value="{{ product.name|default('') }}" required
+                                   oninput="autoSlug(this)">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Marka</label>
+                            <input type="text" class="form-control" name="brand"
+                                   value="{{ product.brand|default('') }}" placeholder="Örn: Cisco">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Slug (URL)</label>
+                        <input type="text" class="form-control font-monospace" name="slug" id="slug"
+                               value="{{ product.slug|default('') }}"
+                               placeholder="Boş bırakılırsa otomatik oluşturulur">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Kısa Açıklama</label>
+                        <textarea class="form-control" name="short_description" rows="2">{{ product.short_description|default('') }}</textarea>
+                        <div class="form-text">Ürünler listesinde görünecek kısa açıklama.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Detaylı Açıklama</label>
+                        <textarea id="long_description" name="long_description">{{ product.long_description|default('') }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Ürün URL</label>
+                        <input type="url" class="form-control" name="product_url"
+                               value="{{ product.product_url|default('') }}"
+                               placeholder="https://example.com/product">
+                        <div class="form-text">Ürünün resmi sayfasına bağlantı (opsiyonel).</div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        {# Sağ kolon #}
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header fw-semibold"><i class="fas fa-image me-2 text-success"></i> Ürün Görseli</div>
+                <div class="card-body p-4">
+                    {% if product.image_url is defined and product.image_url %}
+                    <div class="mb-3 text-center">
+                        <img src="/{{ product.image_url }}" alt="Mevcut resim"
+                             class="img-fluid rounded border"
+                             style="max-height:160px; object-fit:cover;">
+                        <div class="form-text mt-1">Mevcut resim</div>
+                    </div>
+                    {% endif %}
+                    <label class="form-label fw-semibold">
+                        {% if product.image_url is defined and product.image_url %}Yeni Resim Yükle{% else %}Resim Yükle{% endif %}
+                    </label>
+                    <input type="file" class="form-control" name="image_file"
+                           accept="image/jpeg,image/png,image/gif,image/webp"
+                           onchange="previewImage(this)">
+                    <div class="form-text">JPG, PNG, GIF, WEBP — maks. 5MB</div>
+                    <div id="imgPreview" class="mt-2 text-center" style="display:none;">
+                        <img id="imgPreviewSrc" src="" class="img-fluid rounded border" style="max-height:160px; object-fit:cover;">
+                        <div class="form-text">Yeni resim önizlemesi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header fw-semibold"><i class="fas fa-cog me-2 text-secondary"></i> Yayın Ayarları</div>
+                <div class="card-body p-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="is_active" id="is_active"
+                               {% if product.is_active|default(true) %}checked{% endif %}>
+                        <label class="form-check-label" for="is_active">Aktif (Yayında)</label>
+                    </div>
+                </div>
+                <div class="card-footer bg-light d-flex justify-content-end gap-2">
+                    <a href="/admin/products" class="btn btn-outline-secondary">İptal</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i> Kaydet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/lang/summernote-tr-TR.min.js"></script>
+<script>
+$(document).ready(function () {
+    $('#long_description').summernote({
+        lang: 'tr-TR',
+        height: 380,
+        toolbar: [
+            ['style',  ['style']],
+            ['font',   ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+            ['color',  ['color']],
+            ['para',   ['ul', 'ol', 'paragraph']],
+            ['table',  ['table']],
+            ['insert', ['link', 'hr']],
+            ['view',   ['fullscreen', 'codeview', 'undo', 'redo']]
+        ]
+    });
+});
+
+function autoSlug(input) {
+    const slugField = document.getElementById('slug');
+    if (slugField.dataset.manual) return;
+    slugField.value = input.value
+        .toLowerCase()
+        .replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s')
+        .replace(/ı/g,'i').replace(/ö/g,'o').replace(/ç/g,'c')
+        .replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+}
+document.getElementById('slug').addEventListener('input', function() {
+    this.dataset.manual = '1';
+});
+
+function previewImage(input) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        document.getElementById('imgPreviewSrc').src = e.target.result;
+        document.getElementById('imgPreview').style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+}
+</script>
+{% endblock %}

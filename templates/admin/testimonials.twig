@@ -1,0 +1,82 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Referans Yorumları{% endblock %}
+{% block page_header %}Referans Yorumları{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <p class="text-muted mb-0">Anasayfada gösterilen müşteri yorumlarını buradan yönetin.</p>
+    <a href="/admin/testimonials/create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Yeni Yorum Ekle
+    </a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+        {% if testimonials %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th style="width:60px;">Foto</th>
+                        <th>Ad / Unvan</th>
+                        <th>Yorum</th>
+                        <th style="width:80px;" class="text-center">Sıra</th>
+                        <th style="width:90px;" class="text-center">Durum</th>
+                        <th style="width:120px;" class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in testimonials %}
+                    <tr>
+                        <td>
+                            <img src="{{ t.avatar_url ? '/' ~ t.avatar_url : '/assets/img/01_6.jpg' }}"
+                                 alt="{{ t.name }}"
+                                 class="rounded-circle"
+                                 style="width:44px; height:44px; object-fit:cover;">
+                        </td>
+                        <td>
+                            <div class="fw-semibold">{{ t.name }}</div>
+                            <small class="text-muted">{{ t.title }}</small>
+                        </td>
+                        <td>
+                            <span class="text-muted" style="font-size:.875rem;">
+                                {{ t.quote|length > 90 ? t.quote|slice(0,90) ~ '…' : t.quote }}
+                            </span>
+                        </td>
+                        <td class="text-center text-muted">{{ t.sort_order }}</td>
+                        <td class="text-center">
+                            {% if t.is_active %}
+                                <span class="badge bg-success">Aktif</span>
+                            {% else %}
+                                <span class="badge bg-secondary">Pasif</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">
+                            <a href="/admin/testimonials/{{ t.id }}/edit" class="btn btn-sm btn-outline-primary me-1" title="Düzenle">
+                                <i class="fas fa-pen"></i>
+                            </a>
+                            <a href="/admin/testimonials/{{ t.id }}/delete"
+                               class="btn btn-sm btn-outline-danger"
+                               title="Sil"
+                               onclick="return confirm('Bu yorumu silmek istediğinizden emin misiniz?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="fas fa-quote-left fa-3x mb-3 opacity-25"></i>
+            <p>Henüz referans yorumu eklenmemiş.</p>
+            <a href="/admin/testimonials/create" class="btn btn-primary btn-sm">
+                <i class="fas fa-plus me-1"></i>İlk Yorumu Ekle
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

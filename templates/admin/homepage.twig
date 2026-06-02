@@ -1,0 +1,439 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Ana Sayfa İçeriği{% endblock %}
+{% block page_header %}Ana Sayfa İçeriği{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <form action="/admin/homepage" method="POST" enctype="multipart/form-data">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white p-0">
+                    <ul class="nav nav-tabs border-bottom-0" id="hpTab" role="tablist">
+                        <li class="nav-item"><button class="nav-link active py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-hero" type="button"><i class="fas fa-image me-1 text-primary"></i> Hero</button></li>
+                        <li class="nav-item"><button class="nav-link py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-features" type="button"><i class="fas fa-th-large me-1 text-success"></i> Özellikler</button></li>
+                        <li class="nav-item"><button class="nav-link py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-about" type="button"><i class="fas fa-info-circle me-1 text-info"></i> Hakkımızda</button></li>
+                        <li class="nav-item"><button class="nav-link py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-video" type="button"><i class="fas fa-video me-1 text-danger"></i> Video</button></li>
+                        <li class="nav-item"><button class="nav-link py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-choose" type="button"><i class="fas fa-check-circle me-1 text-warning"></i> Neden Biz</button></li>
+                        <li class="nav-item"><button class="nav-link py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-counter" type="button"><i class="fas fa-chart-bar me-1 text-primary"></i> Sayaç</button></li>
+                        <li class="nav-item"><button class="nav-link py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-faq" type="button"><i class="fas fa-question-circle me-1 text-success"></i> SSS</button></li>
+                        <li class="nav-item"><button class="nav-link py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-testimonial" type="button"><i class="fas fa-quote-left me-1 text-info"></i> Referanslar</button></li>
+                        <li class="nav-item"><button class="nav-link py-3 px-3" data-bs-toggle="tab" data-bs-target="#tab-blog" type="button"><i class="fas fa-blog me-1 text-danger"></i> Blog</button></li>
+                    </ul>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="tab-content">
+
+                        {# ===================== HERO ===================== #}
+                        <div class="tab-pane show active" id="tab-hero">
+                            <h5 class="mb-4 text-dark fw-bold">Hero Slider İçeriği</h5>
+                            <p class="text-muted small mb-4">
+                                <i class="fas fa-info-circle me-1"></i>
+                                <strong>Vurgulanan Kelime:</strong> Başlık içindeki vurgulanmasını istediğiniz kelimeyi "Vurgulanan Kelime" alanına tam aynı şekilde yazın.
+                            </p>
+
+                            <div class="card bg-light border-0 p-3 mb-4">
+                                <h6 class="fw-bold mb-3 text-primary"><i class="fas fa-layer-group me-2"></i>1. Slayt</h6>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label">Arka Plan Görseli</label>
+                                        {% if hp.hero1_bg %}
+                                        <div class="mb-2">
+                                            <img src="/{{ hp.hero1_bg }}" alt="Slayt 1 Görseli" class="img-thumbnail" style="max-height:100px;">
+                                            <small class="text-muted ms-2">Mevcut görsel</small>
+                                        </div>
+                                        {% endif %}
+                                        <input type="file" class="form-control" name="hero1_bg" accept="image/*">
+                                        <div class="form-text">Boş bırakırsanız mevcut görsel korunur.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Alt Başlık</label>
+                                        <input type="text" class="form-control" name="hp[hero1_sub]" value="{{ hp.hero1_sub|default('Güvenilir Teknoloji Ortağınız') }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Vurgulanan Kelime</label>
+                                        <input type="text" class="form-control" name="hp[hero1_title_hl]" value="{{ hp.hero1_title_hl|default('Bilişim') }}">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Başlık</label>
+                                        <input type="text" class="form-control" name="hp[hero1_title]" value="{{ hp.hero1_title|default('Kurumsal Bilişim Çözümleri') }}">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Açıklama</label>
+                                        <textarea class="form-control" rows="3" name="hp[hero1_desc]">{{ hp.hero1_desc|default('Sunucu kurulumu, lisanslama, bulut altyapısı ve 7/24 kesintisiz teknik destek hizmetlerimizle işletmenizin dijital dönüşümünü güvenle yönetiyoruz.') }}</textarea>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">1. Buton Metni</label>
+                                        <input type="text" class="form-control" name="hp[hero1_btn1_text]" value="{{ hp.hero1_btn1_text|default('Hakkımızda Daha Fazlası') }}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">1. Buton URL</label>
+                                        <input type="text" class="form-control" name="hp[hero1_btn1_url]" value="{{ hp.hero1_btn1_url|default('/kurumsal/hakkimizda') }}">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">2. Buton Metni</label>
+                                        <input type="text" class="form-control" name="hp[hero1_btn2_text]" value="{{ hp.hero1_btn2_text|default('Hizmetlerimiz') }}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">2. Buton URL</label>
+                                        <input type="text" class="form-control" name="hp[hero1_btn2_url]" value="{{ hp.hero1_btn2_url|default('/hizmetler') }}">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card bg-light border-0 p-3">
+                                <h6 class="fw-bold mb-3 text-primary"><i class="fas fa-layer-group me-2"></i>2. Slayt</h6>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label">Arka Plan Görseli</label>
+                                        {% if hp.hero2_bg %}
+                                        <div class="mb-2">
+                                            <img src="/{{ hp.hero2_bg }}" alt="Slayt 2 Görseli" class="img-thumbnail" style="max-height:100px;">
+                                            <small class="text-muted ms-2">Mevcut görsel</small>
+                                        </div>
+                                        {% endif %}
+                                        <input type="file" class="form-control" name="hero2_bg" accept="image/*">
+                                        <div class="form-text">Boş bırakırsanız mevcut görsel korunur.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Alt Başlık</label>
+                                        <input type="text" class="form-control" name="hp[hero2_sub]" value="{{ hp.hero2_sub|default('Sıfır Veri Kaybı Garantisi') }}">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Vurgulanan Kelime</label>
+                                        <input type="text" class="form-control" name="hp[hero2_title_hl]" value="{{ hp.hero2_title_hl|default('Yedekleme') }}">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Başlık</label>
+                                        <input type="text" class="form-control" name="hp[hero2_title]" value="{{ hp.hero2_title|default('Siber Güvenlik & Yedekleme') }}">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label">Açıklama</label>
+                                        <textarea class="form-control" rows="3" name="hp[hero2_desc]">{{ hp.hero2_desc|default('Fidye yazılımlarına (Ransomware) karşı Veeam yedekleme çözümleri ve Fortinet güvenlik duvarları ile ağınızı 7/24 koruyoruz.') }}</textarea>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">1. Buton Metni</label>
+                                        <input type="text" class="form-control" name="hp[hero2_btn1_text]" value="{{ hp.hero2_btn1_text|default('Güvenlik Çözümleri') }}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">1. Buton URL</label>
+                                        <input type="text" class="form-control" name="hp[hero2_btn1_url]" value="{{ hp.hero2_btn1_url|default('/hizmetler/yonetilen-firewall-ve-ag-guvenligi') }}">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">2. Buton Metni</label>
+                                        <input type="text" class="form-control" name="hp[hero2_btn2_text]" value="{{ hp.hero2_btn2_text|default('Teklif İsteyin') }}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">2. Buton URL</label>
+                                        <input type="text" class="form-control" name="hp[hero2_btn2_url]" value="{{ hp.hero2_btn2_url|default('/iletisim') }}">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {# ===================== ÖZELLİKLER ===================== #}
+                        <div class="tab-pane" id="tab-features">
+                            <h5 class="mb-4 text-dark fw-bold">Özellikler Bölümü (3 Kart)</h5>
+                            {% for i in 1..3 %}
+                            {% set defaults = {
+                                1: {title: 'Uçtan Uca Güvenlik', desc: 'Verilerinizi, ağınızı ve sunucularınızı en yüksek standartlarda donanımsal ve yazılımsal katmanlarla koruma altına alıyoruz.'},
+                                2: {title: 'Uzman Mühendis Kadrosu', desc: 'Sertifikalı sistem ve güvenlik mühendislerimiz ile BT problemlerinize profesyonel ve hızlı çözümler üretiyoruz.'},
+                                3: {title: '7/24 Kesintisiz Destek', desc: 'Sözleşmeli SLA reaksiyon süreleri kapsamında, sistem kesintilerine ve arızalara anında müdahale sağlıyoruz.'}
+                            } %}
+                            <div class="card bg-light border-0 p-3 mb-3">
+                                <h6 class="fw-bold mb-3 text-success"><i class="fas fa-th me-2"></i>{{ i }}. Özellik Kartı</h6>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Başlık</label>
+                                        <input type="text" class="form-control" name="hp[feat{{ i }}_title]" value="{{ attribute(hp, 'feat' ~ i ~ '_title')|default(defaults[i].title) }}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">Açıklama</label>
+                                        <input type="text" class="form-control" name="hp[feat{{ i }}_desc]" value="{{ attribute(hp, 'feat' ~ i ~ '_desc')|default(defaults[i].desc) }}">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        {# ===================== HAKKIMIZDA ===================== #}
+                        <div class="tab-pane" id="tab-about">
+                            <h5 class="mb-4 text-dark fw-bold">Hakkımızda Bölümü</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Etiket (Tagline)</label>
+                                    <input type="text" class="form-control" name="hp[about_tagline]" value="{{ hp.about_tagline|default('Hakkımızda') }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Deneyim Yılı</label>
+                                    <input type="text" class="form-control" name="hp[about_exp_years]" value="{{ hp.about_exp_years|default('15+') }}">
+                                    <div class="form-text">Görselin üzerindeki sayı (örn: 15+)</div>
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label">Başlık</label>
+                                    <input type="text" class="form-control" name="hp[about_title]" value="{{ hp.about_title|default('Geleceğin Teknolojisini Güvenle Entegre Ediyoruz') }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Vurgulanan Kelime</label>
+                                    <input type="text" class="form-control" name="hp[about_title_hl]" value="{{ hp.about_title_hl|default('Güvenle') }}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Ana Açıklama</label>
+                                    <textarea class="form-control" rows="3" name="hp[about_desc]">{{ hp.about_desc|default('Mikrop Bilgisayar, kurumsal firmalara sunucu altyapıları, siber güvenlik denetimleri, bulut entegrasyonu ve teknik SLA destek paketleri sunan deneyimli bir bilişim firmasıdır.') }}</textarea>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Buton URL</label>
+                                    <input type="text" class="form-control" name="hp[about_btn_url]" value="{{ hp.about_btn_url|default('/kurumsal/hakkimizda') }}">
+                                </div>
+                            </div>
+                            <hr class="my-4">
+                            <h6 class="fw-bold mb-3">Liste Maddeleri</h6>
+                            {% for i in 1..2 %}
+                            {% set defs = {
+                                1: {title: 'Maliyet Odaklı Çözümler', desc: 'Gereksiz donanım ve lisans yatırımlarını engelleyerek ihtiyacınız olan en verimli yapıyı kurguluyoruz.'},
+                                2: {title: 'Gelişmiş Teknolojik Ortaklıklar', desc: 'Microsoft, Veeam, Fortinet ve Cisco gibi küresel devlerin iş ortağı olarak lisanslama ve desteği tek elden sunuyoruz.'}
+                            } %}
+                            <div class="card bg-light border-0 p-3 mb-3">
+                                <h6 class="fw-bold mb-3 text-info">{{ i }}. Madde</h6>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Başlık</label>
+                                        <input type="text" class="form-control" name="hp[about_item{{ i }}_title]" value="{{ attribute(hp, 'about_item' ~ i ~ '_title')|default(defs[i].title) }}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">Açıklama</label>
+                                        <input type="text" class="form-control" name="hp[about_item{{ i }}_desc]" value="{{ attribute(hp, 'about_item' ~ i ~ '_desc')|default(defs[i].desc) }}">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        {# ===================== VİDEO ===================== #}
+                        <div class="tab-pane" id="tab-video">
+                            <h5 class="mb-4 text-dark fw-bold">Video Bölümü</h5>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Etiket (Tagline)</label>
+                                    <input type="text" class="form-control" name="hp[video_tagline]" value="{{ hp.video_tagline|default('Tanıtım Videosu') }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Vurgulanan Kelime</label>
+                                    <input type="text" class="form-control" name="hp[video_title_hl]" value="{{ hp.video_title_hl|default('Videomuzdan') }}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Başlık</label>
+                                    <input type="text" class="form-control" name="hp[video_title]" value="{{ hp.video_title|default('Farkımızı Videomuzdan İnceleyin') }}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Açıklama</label>
+                                    <textarea class="form-control" rows="3" name="hp[video_desc]">{{ hp.video_desc|default('Mikrop Bilgisayar\'ın sunduğu kurumsal destek süreçleri, veri merkezi yönetimi ve ağ topolojisi yapılandırma standartları hakkında hazırladığımız tanıtım videosunu izleyebilirsiniz.') }}</textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">YouTube Video URL</label>
+                                    <input type="url" class="form-control" name="hp[video_youtube_url]" value="{{ hp.video_youtube_url|default('https://www.youtube.com/watch?v=ckHzmP1evNU') }}" placeholder="https://www.youtube.com/watch?v=...">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Buton Metni</label>
+                                    <input type="text" class="form-control" name="hp[video_btn_text]" value="{{ hp.video_btn_text|default('Bizimle Çalışın') }}">
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label">Buton URL</label>
+                                    <input type="text" class="form-control" name="hp[video_btn_url]" value="{{ hp.video_btn_url|default('/iletisim') }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        {# ===================== NEDEN BİZ ===================== #}
+                        <div class="tab-pane" id="tab-choose">
+                            <h5 class="mb-4 text-dark fw-bold">Neden Biz Bölümü</h5>
+
+                            <div class="card bg-light border-0 p-3 mb-4">
+                                <h6 class="fw-bold mb-3 text-secondary"><i class="fas fa-images me-2"></i>Bölüm Görselleri (Sağ Kolon)</h6>
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label">1. Görsel</label>
+                                        {% if hp.choose_img1 %}
+                                        <div class="mb-2">
+                                            <img src="/{{ hp.choose_img1 }}" class="img-thumbnail" style="max-height:80px;">
+                                        </div>
+                                        {% endif %}
+                                        <input type="file" class="form-control" name="choose_img1" accept="image/*">
+                                        <div class="form-text">Boş bırakırsanız mevcut görsel korunur.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">2. Görsel</label>
+                                        {% if hp.choose_img2 %}
+                                        <div class="mb-2">
+                                            <img src="/{{ hp.choose_img2 }}" class="img-thumbnail" style="max-height:80px;">
+                                        </div>
+                                        {% endif %}
+                                        <input type="file" class="form-control" name="choose_img2" accept="image/*">
+                                        <div class="form-text">Boş bırakırsanız mevcut görsel korunur.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Etiket (Tagline)</label>
+                                    <input type="text" class="form-control" name="hp[choose_tagline]" value="{{ hp.choose_tagline|default('Neden Biz?') }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Vurgulanan Kelime</label>
+                                    <input type="text" class="form-control" name="hp[choose_title_hl]" value="{{ hp.choose_title_hl|default('Her Zaman') }}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Başlık</label>
+                                    <input type="text" class="form-control" name="hp[choose_title]" value="{{ hp.choose_title|default('Bilişim Sorunlarınız İçin Her Zaman Hazırız') }}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Açıklama</label>
+                                    <textarea class="form-control" rows="2" name="hp[choose_desc]">{{ hp.choose_desc|default('İşletmelerin siber saldırılara, sunucu çökmelerine veya veri kayıplarına tahammülü yoktur.') }}</textarea>
+                                </div>
+                            </div>
+                            <h6 class="fw-bold mb-3">Tercih Maddeleri</h6>
+                            {% for i in 1..3 %}
+                            {% set cdefs = {
+                                1: {title: 'Uzman Mühendisler', desc: 'Tüm personelimiz uluslararası geçerliliğe sahip Cisco, Microsoft, Fortinet ve Veeam sertifikalarına sahiptir.'},
+                                2: {title: '%100 Memnuniyet ve Kalite', desc: 'Uyguladığımız projelerde kesintisiz veri kurtarma ve yüksek güvenlik garantisi sunmaktayız.'},
+                                3: {title: 'Sektörün Güvenilir Ortağı', desc: '15 yılı aşkın süredir Türkiye\'nin lider holdinglerinden KOBİ\'lerine kadar yüzlerce firmaya hizmet vermekteyiz.'}
+                            } %}
+                            <div class="card bg-light border-0 p-3 mb-3">
+                                <h6 class="fw-bold mb-3 text-warning">{{ i }}. Madde</h6>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Başlık</label>
+                                        <input type="text" class="form-control" name="hp[choose_item{{ i }}_title]" value="{{ attribute(hp, 'choose_item' ~ i ~ '_title')|default(cdefs[i].title) }}">
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label class="form-label">Açıklama</label>
+                                        <input type="text" class="form-control" name="hp[choose_item{{ i }}_desc]" value="{{ attribute(hp, 'choose_item' ~ i ~ '_desc')|default(cdefs[i].desc) }}">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        {# ===================== SAYAÇ ===================== #}
+                        <div class="tab-pane" id="tab-counter">
+                            <h5 class="mb-4 text-dark fw-bold">Sayaç Bölümü (4 İstatistik)</h5>
+                            {% for i in 1..4 %}
+                            {% set cndefs = {
+                                1: {value: '450', label: '+ Tamamlanan Proje'},
+                                2: {value: '250', label: '+ Aktif Sözleşmeli Müşteri'},
+                                3: {value: '25', label: '+ BT Uzmanı Kadromuz'},
+                                4: {value: '12', label: '+ Başarı Ödülümüz'}
+                            } %}
+                            <div class="card bg-light border-0 p-3 mb-3">
+                                <h6 class="fw-bold mb-3 text-primary">{{ i }}. Sayaç</h6>
+                                <div class="row g-3">
+                                    <div class="col-md-3">
+                                        <label class="form-label">Sayı</label>
+                                        <input type="number" class="form-control" name="hp[counter{{ i }}_value]" value="{{ attribute(hp, 'counter' ~ i ~ '_value')|default(cndefs[i].value) }}">
+                                    </div>
+                                    <div class="col-md-9">
+                                        <label class="form-label">Etiket</label>
+                                        <input type="text" class="form-control" name="hp[counter{{ i }}_label]" value="{{ attribute(hp, 'counter' ~ i ~ '_label')|default(cndefs[i].label) }}">
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        {# ===================== SSS ===================== #}
+                        <div class="tab-pane" id="tab-faq">
+                            <h5 class="mb-4 text-dark fw-bold">Sıkça Sorulan Sorular (3 Madde)</h5>
+                            <div class="mb-4">
+                                <label class="form-label">Giriş Açıklaması</label>
+                                <textarea class="form-control" rows="2" name="hp[faq_intro]">{{ hp.faq_intro|default('Kurumsal bilişim destek süreçlerimiz ve teklif alma adımlarımız hakkında en çok sorulan soruları yanıtladık.') }}</textarea>
+                            </div>
+                            {% for i in 1..3 %}
+                            {% set fqdefs = {
+                                1: {q: 'Teknik destek reaksiyon süreniz (SLA) nedir?', a: 'Sözleşmeli müşterilerimize, arızanın ciddiyetine bağlı olarak 1 saat ile 4 saat arasında değişen garantili müdahale süreleri (SLA) sunuyoruz. Kritik sunucu kesintilerinde acil reaksiyon süremiz 30 dakikadır.'},
+                                2: {q: 'Fidye yazılımlarına karşı nasıl bir güvenlik sağlıyorsunuz?', a: 'Ağ sınırında Fortinet UTM güvenlik duvarları ile tehditleri engelleyip, içeride Veeam immutable (değiştirilemez) yedekleme mimarisi kuruyoruz.'},
+                                3: {q: 'Bulut e-posta geçişlerinde e-postalarımız kesintiye uğrar mı?', a: 'Hayır. MX kayıtlarınızı taşımadan önce tüm eski maillerinizi ve hesaplarınızı Microsoft 365 tarafında hazırlarız. Geçiş aşamasında e-posta alışverişi kesintisiz olarak devam eder.'}
+                            } %}
+                            <div class="card bg-light border-0 p-3 mb-3">
+                                <h6 class="fw-bold mb-3 text-success">{{ i }}. Soru-Cevap</h6>
+                                <div class="mb-3">
+                                    <label class="form-label">Soru</label>
+                                    <input type="text" class="form-control" name="hp[faq{{ i }}_q]" value="{{ attribute(hp, 'faq' ~ i ~ '_q')|default(fqdefs[i].q) }}">
+                                </div>
+                                <div>
+                                    <label class="form-label">Cevap</label>
+                                    <textarea class="form-control" rows="3" name="hp[faq{{ i }}_a]">{{ attribute(hp, 'faq' ~ i ~ '_a')|default(fqdefs[i].a) }}</textarea>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        {# ===================== REFERANSLAR ===================== #}
+                        <div class="tab-pane" id="tab-testimonial">
+                            <h5 class="mb-4 text-dark fw-bold">Referans Yorumları Bölümü</h5>
+                            <p class="text-muted small mb-4"><i class="fas fa-info-circle me-1"></i>Yorum içerikleri <a href="/admin/testimonials">Referans Yorumları</a> bölümünden yönetilmektedir. Burada yalnızca bölüm başlığı düzenlenir.</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Etiket (Tagline)</label>
+                                    <input type="text" class="form-control" name="hp[testimonial_tagline]" value="{{ hp.testimonial_tagline|default('Referans Yorumları') }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Vurgulanan Kelime</label>
+                                    <input type="text" class="form-control" name="hp[testimonial_title_hl]" value="{{ hp.testimonial_title_hl|default('Bizim İçin') }}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Başlık</label>
+                                    <input type="text" class="form-control" name="hp[testimonial_title]" value="{{ hp.testimonial_title|default('İş Ortaklarımız Bizim İçin Ne Diyor?') }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        {# ===================== BLOG ===================== #}
+                        <div class="tab-pane" id="tab-blog">
+                            <h5 class="mb-4 text-dark fw-bold">Blog Bölümü Başlığı</h5>
+                            <p class="text-muted small mb-4"><i class="fas fa-info-circle me-1"></i>Blog yazıları <a href="/admin/blogs">Bloglar</a> bölümünden yönetilmektedir. Burada yalnızca bölüm başlığı düzenlenir.</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Etiket (Tagline)</label>
+                                    <input type="text" class="form-control" name="hp[blog_tagline]" value="{{ hp.blog_tagline|default('Blogumuz') }}">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Vurgulanan Kelime</label>
+                                    <input type="text" class="form-control" name="hp[blog_title_hl]" value="{{ hp.blog_title_hl|default('Yazılarımız') }}">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label">Başlık</label>
+                                    <input type="text" class="form-control" name="hp[blog_title]" value="{{ hp.blog_title|default('Son Yayınlanan Yazılarımız') }}">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>{# end tab-content #}
+                </div>
+
+                <div class="card-footer bg-light p-4 d-flex justify-content-end">
+                    <button type="reset" class="btn btn-outline-secondary me-2">Değişiklikleri Sıfırla</button>
+                    <button type="submit" class="btn btn-primary px-4"><i class="fas fa-save me-2"></i> Kaydet</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const tabButtons = document.querySelectorAll('#hpTab [data-bs-toggle="tab"]');
+    tabButtons.forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            tabButtons.forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('show', 'active'));
+            this.classList.add('active');
+            const target = document.querySelector(this.getAttribute('data-bs-target'));
+            if (target) target.classList.add('show', 'active');
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Ürünler - Yönetim Paneli{% endblock %}
+{% block page_header %}Ürünler & Çözümler{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-boxes me-2 text-primary"></i> Ürün Listesi
+            <span class="badge bg-primary rounded-pill ms-1">{{ products|length }}</span>
+        </span>
+        <a href="/admin/products/create" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i> Yeni Ürün/Çözüm Ekle
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th style="width:60px">#</th>
+                    <th style="width:60px">Görsel</th>
+                    <th>Ürün Adı</th>
+                    <th style="width:130px">Marka</th>
+                    <th>Kısa Açıklama</th>
+                    <th class="text-center" style="width:80px">Durum</th>
+                    <th class="text-end" style="width:100px">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td class="text-muted small">{{ product.id }}</td>
+                    <td>
+                        {% if product.image_url %}
+                        <img src="/{{ product.image_url }}" alt=""
+                             style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0;">
+                        {% else %}
+                        <div style="width:44px;height:44px;border-radius:6px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-box text-muted"></i>
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="fw-semibold">{{ product.name }}</span>
+                        <div class="text-muted small font-monospace">/urunler/{{ product.slug }}</div>
+                    </td>
+                    <td>
+                        {% if product.brand %}
+                            <span class="badge bg-light text-dark border">{{ product.brand }}</span>
+                        {% else %}
+                            <span class="text-muted small">—</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted small" style="max-width:220px;">
+                        {{ product.short_description|default('')|slice(0,80) }}{% if product.short_description|length > 80 %}…{% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if product.is_active %}
+                            <span class="badge bg-success">Aktif</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pasif</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="/admin/products/{{ product.id }}/edit"
+                           class="btn btn-sm btn-outline-primary me-1" title="Düzenle">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="/admin/products/{{ product.id }}/delete"
+                           class="btn btn-sm btn-outline-danger" title="Sil"
+                           onclick="return confirm('Bu ürünü silmek istediğinize emin misiniz?')">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-5">
+                        <i class="fas fa-boxes fa-2x mb-3 d-block opacity-25"></i>
+                        Henüz ürün eklenmemiş.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

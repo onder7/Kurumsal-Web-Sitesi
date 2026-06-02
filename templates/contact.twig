@@ -1,0 +1,130 @@
+{% extends "layout.twig" %}
+
+{% block title %}İletişim | {{ settings.site_title }}{% endblock %}
+
+{% block content %}
+<!-- breadcrumb -->
+<div class="site-breadcrumb" style="background: url(/assets/img/bg.jpg); background-size: cover; background-position: center; padding: 80px 0; position: relative;">
+ <div class="container text-center">
+  <h2 class="breadcrumb-title text-white" style="font-size: 36px; font-weight: 700; margin-bottom: 10px;">İletişim</h2>
+  <ul class="breadcrumb-menu list-unstyled d-flex justify-content-center m-0" style="gap: 10px;">
+   <li><a href="/" class="text-white">Anasayfa</a></li>
+   <li class="text-white-50">/</li>
+   <li class="text-primary">İletişim</li>
+  </ul>
+ </div>
+</div>
+<!-- breadcrumb end -->
+
+<!-- contact area -->
+<div class="contact-area py-120 bg-light">
+ <div class="container">
+  <div class="row g-5">
+   <!-- Contact Info -->
+   <div class="col-lg-5">
+    <div class="contact-info-wrap bg-white p-4 p-md-5 rounded shadow-sm">
+     <h3 class="mb-30 text-dark border-bottom pb-2">İletişim Bilgilerimiz</h3>
+     <p class="text-muted mb-30">Sorularınız, teknik destek talepleriniz veya projeleriniz için bize aşağıdaki kanallardan ulaşabilirsiniz.</p>
+     
+     <ul class="contact-info-list list-unstyled m-0">
+      {% if settings.phone %}
+       <li class="mb-20 d-flex align-items-start">
+        <div class="contact-icon-box text-primary me-3 fs-4">
+         <i class="far fa-phone-alt"></i>
+        </div>
+        <div>
+         <h5 class="m-0 text-dark" style="font-size: 16px; font-weight: 600;">Telefon</h5>
+         <a href="tel:{{ settings.phone|replace({' ': '', '(': '', ')': '', '-': ''}) }}" class="text-muted text-decoration-none">{{ settings.phone }}</a>
+        </div>
+       </li>
+      {% endif %}
+      
+      {% if settings.email %}
+       <li class="mb-20 d-flex align-items-start">
+        <div class="contact-icon-box text-primary me-3 fs-4">
+         <i class="far fa-envelope-open"></i>
+        </div>
+        <div>
+         <h5 class="m-0 text-dark" style="font-size: 16px; font-weight: 600;">E-posta</h5>
+         <a href="mailto:{{ settings.email }}" class="text-muted text-decoration-none">{{ settings.email }}</a>
+        </div>
+       </li>
+      {% endif %}
+      
+      {% if settings.address %}
+       <li class="mb-20 d-flex align-items-start">
+        <div class="contact-icon-box text-primary me-3 fs-4">
+         <i class="far fa-map-marked-alt"></i>
+        </div>
+        <div>
+         <h5 class="m-0 text-dark" style="font-size: 16px; font-weight: 600;">Adres</h5>
+         <span class="text-muted">{{ settings.address }}</span>
+        </div>
+       </li>
+      {% endif %}
+      
+      {% if settings.working_hours %}
+       <li class="mb-20 d-flex align-items-start">
+        <div class="contact-icon-box text-primary me-3 fs-4">
+         <i class="far fa-clock"></i>
+        </div>
+        <div>
+         <h5 class="m-0 text-dark" style="font-size: 16px; font-weight: 600;">Çalışma Saatleri</h5>
+         <span class="text-muted">{{ settings.working_hours }}</span>
+        </div>
+       </li>
+      {% endif %}
+     </ul>
+    </div>
+   </div>
+   
+   <!-- Contact Form -->
+   <div class="col-lg-7">
+    <div class="contact-form-wrap bg-white p-4 p-md-5 rounded shadow-sm">
+     <h3 class="mb-30 text-dark border-bottom pb-2">Bize Yazın</h3>
+     <p class="text-muted mb-30">Aşağıdaki formu doldurarak her türlü görüş, öneri ve destek talebinizi anında iletebilirsiniz.</p>
+     
+     <form action="/iletisim" method="POST">
+      <div class="row">
+       <div class="col-md-6 mb-3">
+        <label class="form-label text-dark">Adınız Soyadınız <span class="text-danger">*</span></label>
+        <input type="text" name="full_name" class="form-control" value="{{ session.flash.old.full_name ?? '' }}" placeholder="Adınız Soyadınız" required />
+       </div>
+       <div class="col-md-6 mb-3">
+        <label class="form-label text-dark">E-posta Adresiniz <span class="text-danger">*</span></label>
+        <input type="email" name="email" class="form-control" value="{{ session.flash.old.email ?? '' }}" placeholder="örnek@mail.com" required />
+       </div>
+       <div class="col-md-6 mb-3">
+        <label class="form-label text-dark">Telefon Numaranız</label>
+        <input type="text" name="phone" class="form-control" value="{{ session.flash.old.phone ?? '' }}" placeholder="0 (5xx) xxx xx xx" />
+       </div>
+       <div class="col-md-6 mb-3">
+        <label class="form-label text-dark">Konu <span class="text-danger">*</span></label>
+        <input type="text" name="subject" class="form-control" value="{{ session.flash.old.subject ?? subject }}" placeholder="Destek / Teklif / Bilgi vb." required />
+       </div>
+       <div class="col-12 mb-4">
+        <label class="form-label text-dark">Mesajınız <span class="text-danger">*</span></label>
+        <textarea name="message" class="form-control" rows="5" placeholder="Mesajınızı buraya girin..." required>{{ session.flash.old.message ?? '' }}</textarea>
+       </div>
+       <div class="col-12">
+        <button type="submit" class="theme-btn">Mesajı Gönder <i class="fas fa-paper-plane"></i></button>
+       </div>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+  
+  <!-- Google Maps Iframe -->
+  {% if settings.maps_link %}
+   <div class="row mt-80">
+    <div class="col-12">
+     <div class="map-wrap rounded shadow-sm overflow-hidden" style="height: 450px;">
+      <iframe src="{{ settings.maps_link }}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+     </div>
+    </div>
+   </div>
+  {% endif %}
+ </div>
+</div>
+{% endblock %}

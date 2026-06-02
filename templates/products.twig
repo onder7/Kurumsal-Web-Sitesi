@@ -1,0 +1,88 @@
+{% extends "layout.twig" %}
+
+{% block title %}Ürünler & Çözümler | {{ settings.site_title }}{% endblock %}
+
+{% block content %}
+<!-- breadcrumb -->
+<div class="site-breadcrumb" style="background: url(/assets/img/bg.jpg); background-size: cover; background-position: center; padding: 80px 0; position: relative;">
+ <div class="container text-center">
+  <h2 class="breadcrumb-title text-white" style="font-size: 36px; font-weight: 700; margin-bottom: 10px;">Ürünler & Çözümler</h2>
+  <ul class="breadcrumb-menu list-unstyled d-flex justify-content-center m-0" style="gap: 10px;">
+   <li><a href="/" class="text-white">Anasayfa</a></li>
+   <li class="text-white-50">/</li>
+   <li class="text-primary">Ürünler & Çözümler</li>
+  </ul>
+ </div>
+</div>
+<!-- breadcrumb end -->
+
+<!-- products list -->
+<div class="products-page py-120 bg-light">
+ <div class="container">
+  <div class="row">
+   <!-- Brand Filters Sidebar -->
+   <div class="col-lg-3">
+    <div class="brand-sidebar bg-white p-4 rounded shadow-sm mb-40">
+     <h4 class="mb-20 text-dark border-bottom pb-2">Markalar</h4>
+     <ul class="brand-list list-unstyled m-0">
+      <li class="mb-10">
+       <a href="/urunler" class="d-flex justify-content-between align-items-center p-2 rounded text-decoration-none {% if not selected_brand %}bg-primary text-white{% else %}text-dark bg-light{% endif %}">
+        <span>Tüm Markalar</span>
+        <i class="far fa-th-list"></i>
+       </a>
+      </li>
+      {% for brand in brands %}
+       <li class="mb-10">
+        <a href="/urunler?marka={{ brand|url_encode }}" class="d-flex justify-content-between align-items-center p-2 rounded text-decoration-none {% if selected_brand == brand %}bg-primary text-white{% else %}text-dark bg-light{% endif %}">
+         <span>{{ brand }}</span>
+         <i class="far fa-chevron-right"></i>
+        </a>
+       </li>
+      {% endfor %}
+     </ul>
+    </div>
+   </div>
+   
+   <!-- Products Grid -->
+   <div class="col-lg-9">
+    <div class="row g-4">
+     {% if products|length > 0 %}
+      {% for prd in products %}
+       <div class="col-md-6">
+        <div class="product-item bg-white p-4 rounded shadow-sm h-100 d-flex flex-column justify-content-between">
+         <div>
+          <div class="product-img mb-20 text-center bg-light p-3 rounded" style="min-height: 180px; display: flex; align-items: center; justify-content: center;">
+           <img alt="{{ prd.name }}" src="/{{ prd.image_url }}" style="max-height: 140px; max-width: 100%; object-fit: contain;"/>
+          </div>
+          <span class="badge bg-secondary mb-10">{{ prd.brand }}</span>
+          <h4 class="product-title mb-15" style="font-size: 18px; font-weight: 600;">{{ prd.name }}</h4>
+          <p class="product-text text-muted mb-20" style="font-size: 14px; line-height: 1.6;">
+           {{ prd.short_description }}
+          </p>
+         </div>
+         <div class="product-actions mt-20 border-top pt-3 d-flex justify-content-between align-items-center">
+          {% if prd.product_url %}
+           <a href="{{ prd.product_url }}" target="_blank" class="btn btn-sm btn-outline-secondary">Üretici Linki <i class="fas fa-external-link-alt"></i></a>
+          {% else %}
+           <div></div>
+          {% endif %}
+          <a href="/urunler/{{ prd.slug }}" class="btn btn-sm btn-primary">Detay & Teklif <i class="fas fa-arrow-right"></i></a>
+         </div>
+        </div>
+       </div>
+      {% endfor %}
+     {% else %}
+      <div class="col-12">
+       <div class="bg-white p-5 rounded shadow-sm text-center">
+        <i class="fal fa-boxes fa-4x text-muted mb-3"></i>
+        <h4 class="text-muted">Bu marka için ürün bulunamadı.</h4>
+        <p class="text-muted mb-0">Lütfen filtreleri sıfırlayarak tekrar deneyin.</p>
+       </div>
+      </div>
+     {% endif %}
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+{% endblock %}

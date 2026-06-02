@@ -1,0 +1,84 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}{{ action_title }}{% endblock %}
+{% block page_header %}{{ action_title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-7">
+        <form action="/admin/testimonials/{{ testimonial ? testimonial.id ~ '/edit' : 'create' }}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Ad Soyad <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="name" required
+                                   placeholder="Örn: Murat Y."
+                                   value="{{ testimonial.name|default('') }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Unvan / Şirket <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" name="title" required
+                                   placeholder="Örn: Mega Lojistik BT Müdürü"
+                                   value="{{ testimonial.title|default('') }}">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Yorum <span class="text-danger">*</span></label>
+                            <textarea class="form-control" name="quote" rows="4" required
+                                      placeholder="Müşteri yorumu...">{{ testimonial.quote|default('') }}</textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Fotoğraf</label>
+                            {% if testimonial and testimonial.avatar_url %}
+                            <div class="mb-2 d-flex align-items-center gap-3">
+                                <img src="/{{ testimonial.avatar_url }}"
+                                     alt="{{ testimonial.name }}"
+                                     class="rounded-circle"
+                                     style="width:60px; height:60px; object-fit:cover;">
+                                <small class="text-muted">Mevcut fotoğraf. Değiştirmek için yeni dosya seçin.</small>
+                            </div>
+                            {% endif %}
+                            <input type="file" class="form-control" name="avatar" accept="image/*">
+                            <div class="form-text">İsteğe bağlı. Boş bırakırsanız mevcut fotoğraf korunur.</div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">Sıralama</label>
+                            <input type="number" class="form-control" name="sort_order" min="0"
+                                   value="{{ testimonial.sort_order|default(0) }}">
+                            <div class="form-text">Küçük sayı önce gösterilir.</div>
+                        </div>
+
+                        <div class="col-md-8 d-flex align-items-end pb-1">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="is_active" name="is_active"
+                                       style="width:2.4em; height:1.2em;"
+                                       {{ (testimonial is null or testimonial.is_active) ? 'checked' : '' }}>
+                                <label class="form-check-label ms-2" for="is_active">Aktif (sitede göster)</label>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light p-4 d-flex justify-content-between">
+                    <a href="/admin/testimonials" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Geri
+                    </a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save me-2"></i>Kaydet
+                    </button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

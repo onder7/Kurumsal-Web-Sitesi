@@ -4,38 +4,86 @@
 {% block page_header %}Hizmetler{% endblock %}
 
 {% block content %}
-<div class="card">
+<div class="card border-0 shadow-sm">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <h5 class="mb-0">Hizmet Listesi</h5>
-        <a href="/admin/services/create" class="btn btn-primary"><i class="fas fa-plus me-2"></i>Yeni Hizmet Ekle</a>
+        <span><i class="fas fa-concierge-bell me-2 text-primary"></i> Hizmet Listesi
+            <span class="badge bg-primary rounded-pill ms-1">{{ services|length }}</span>
+        </span>
+        <a href="/admin/services/create" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i> Yeni Hizmet Ekle
+        </a>
     </div>
     <div class="table-responsive">
-        <table class="table table-hover mb-0">
+        <table class="table table-hover mb-0 align-middle">
             <thead>
                 <tr>
-                    <th>#</th>
+                    <th style="width:60px">#</th>
+                    <th style="width:60px">Görsel</th>
                     <th>Başlık</th>
-                    <th>Kategori</th>
-                    <th>Öne Çıkan</th>
-                    <th>Durum</th>
-                    <th>İşlemler</th>
+                    <th style="width:180px">Kategori</th>
+                    <th class="text-center" style="width:100px">Öne Çıkan</th>
+                    <th class="text-center" style="width:80px">Durum</th>
+                    <th class="text-end" style="width:100px">İşlem</th>
                 </tr>
             </thead>
             <tbody>
                 {% for service in services %}
                 <tr>
-                    <td>{{ service.id }}</td>
-                    <td>{{ service.title }}</td>
-                    <td>{{ service.category_name|default('—') }}</td>
-                    <td>{% if service.is_featured %}<span class="badge bg-success">Evet</span>{% else %}<span class="badge bg-secondary">Hayır</span>{% endif %}</td>
-                    <td>{% if service.is_active %}<span class="badge bg-success">Aktif</span>{% else %}<span class="badge bg-danger">Pasif</span>{% endif %}</td>
+                    <td class="text-muted small">{{ service.id }}</td>
                     <td>
-                        <a href="/admin/services/{{ service.id }}/edit" class="btn btn-sm btn-outline-primary me-2"><i class="fas fa-edit"></i></a>
-                        <a href="/admin/services/{{ service.id }}/delete" class="btn btn-sm btn-outline-danger" onclick="return confirm('Bu hizmeti silmek istediğinize emin misiniz?');"><i class="fas fa-trash"></i></a>
+                        {% if service.image_url %}
+                        <img src="/{{ service.image_url }}" alt=""
+                             style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0;">
+                        {% else %}
+                        <div style="width:44px;height:44px;border-radius:6px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-concierge-bell text-muted"></i>
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="fw-semibold">{{ service.title }}</span>
+                        <div class="text-muted small font-monospace">/hizmetler/{{ service.slug }}</div>
+                    </td>
+                    <td>
+                        {% if service.category_name %}
+                            <span class="badge bg-light text-dark border">{{ service.category_name }}</span>
+                        {% else %}
+                            <span class="text-muted small">—</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if service.is_featured %}
+                            <span class="badge bg-warning text-dark"><i class="fas fa-star me-1"></i>Evet</span>
+                        {% else %}
+                            <span class="text-muted small">—</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-center">
+                        {% if service.is_active %}
+                            <span class="badge bg-success">Aktif</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pasif</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="/admin/services/{{ service.id }}/edit"
+                           class="btn btn-sm btn-outline-primary me-1" title="Düzenle">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="/admin/services/{{ service.id }}/delete"
+                           class="btn btn-sm btn-outline-danger" title="Sil"
+                           onclick="return confirm('Bu hizmeti silmek istediğinize emin misiniz?')">
+                            <i class="fas fa-trash"></i>
+                        </a>
                     </td>
                 </tr>
                 {% else %}
-                <tr><td colspan="6" class="text-center py-4">Kayıt bulunamadı.</td></tr>
+                <tr>
+                    <td colspan="7" class="text-center text-muted py-5">
+                        <i class="fas fa-concierge-bell fa-2x mb-3 d-block opacity-25"></i>
+                        Henüz hizmet eklenmemiş.
+                    </td>
+                </tr>
                 {% endfor %}
             </tbody>
         </table>

@@ -1,0 +1,114 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Menü Yönetimi{% endblock %}
+{% block page_header %}Menü Yönetimi{% endblock %}
+
+{% block styles %}
+<style>
+    .menu-item { cursor: default; transition: background 0.15s; }
+    .menu-item.sortable-ghost { opacity: 0.4; background: #e2e8f0 !important; }
+    .drag-handle { cursor: grab; color: #94a3b8; font-size: 1.1rem; }
+    .drag-handle:active { cursor: grabbing; }
+    .menu-item:hover { background: #f8fafc; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <form action="/admin/menu" method="POST" id="menuForm">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold"><i class="fas fa-bars me-2 text-primary"></i>Ana Navigasyon Menüsü</h5>
+                </div>
+
+                <div class="px-4 py-3 border-bottom bg-light text-muted small">
+                    <i class="fas fa-info-circle me-1 text-primary"></i>
+                    Satırları <strong>tutup sürükleyerek</strong> sıralayın. Göz simgesiyle gizleyip gösterin. Menü adını dilediğiniz gibi değiştirin.
+                </div>
+
+                <ul class="list-group list-group-flush" id="sortable-menu">
+                    {% for item in menu %}
+                    <li class="list-group-item menu-item py-3 px-4">
+                        {# Hidden fields – JS, reindex() ile sıra numarasını günceller #}
+                        <input type="hidden" data-f="key"     value="{{ item.key }}"  name="items[{{ loop.index0 }}][key]">
+                        <input type="hidden" data-f="url"     value="{{ item.url }}"  name="items[{{ loop.index0 }}][url]">
+                        {% if item.type is defined %}
+                        <input type="hidden" data-f="type"    value="{{ item.type }}" name="items[{{ loop.index0 }}][type]">
+                        {% endif %}
+                        {# Checkbox işaretlenmediğinde 0 gönderilsin #}
+                        <input type="hidden"   data-f="visible" value="0" name="items[{{ loop.index0 }}][visible]">
+
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fas fa-grip-vertical drag-handle"></i>
+
+                            <div class="form-check form-switch mb-0 flex-shrink-0" title="{{ item.visible ? 'Gizle' : 'Göster' }}">
+                                <input class="form-check-input" type="checkbox"
+                                       data-f="visible"
+                                       name="items[{{ loop.index0 }}][visible]"
+                                       value="1"
+                                       style="width:2.4em; height:1.2em; cursor:pointer;"
+                                       {{ item.visible ? 'checked' : '' }}>
+                            </div>
+
+                            <div class="flex-grow-1">
+                                <input type="text"
+                                       class="form-control form-control-sm"
+                                       data-f="label"
+                                       name="items[{{ loop.index0 }}][label]"
+                                       value="{{ item.label }}"
+                                       placeholder="Menü adı"
+                                       required>
+                            </div>
+
+                            <span class="text-muted small text-nowrap font-monospace">{{ item.url }}</span>
+
+                            {% if item.type is defined and item.type == 'dropdown' %}
+                            <span class="badge bg-info text-white flex-shrink-0" title="Dropdown alt menü içerir">
+                                <i class="fas fa-angle-down me-1"></i>dropdown
+                            </span>
+                            {% endif %}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="card-footer bg-light p-4 d-flex justify-content-end gap-2">
+                    <a href="/admin/menu" class="btn btn-outline-secondary">Sıfırla</a>
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fas fa-save me-2"></i>Kaydet
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+<script>
+(function () {
+    var list = document.getElementById('sortable-menu');
+
+    function reindex() {
+        var items = list.querySelectorAll('li.menu-item');
+        items.forEach(function (li, i) {
+            li.querySelectorAll('[data-f]').forEach(function (el) {
+                el.name = 'items[' + i + '][' + el.getAttribute('data-f') + ']';
+            });
+        });
+    }
+
+    Sortable.create(list, {
+        animation: 150,
+        ghostClass: 'sortable-ghost',
+        handle: '.drag-handle',
+        onEnd: reindex
+    });
+
+    // İlk yüklemede de sıralamayı düzelt
+    reindex();
+})();
+</script>
+{% endblock %}

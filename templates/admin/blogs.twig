@@ -1,0 +1,88 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Bloglar - Yönetim Paneli{% endblock %}
+{% block page_header %}Blog Yazıları{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-blog me-2 text-primary"></i> Blog Listesi
+            <span class="badge bg-primary rounded-pill ms-1">{{ blogs|length }}</span>
+        </span>
+        <a href="/admin/blogs/create" class="btn btn-primary btn-sm">
+            <i class="fas fa-plus me-1"></i> Yeni Yazı Ekle
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th style="width:60px">#</th>
+                    <th style="width:60px">Görsel</th>
+                    <th>Başlık</th>
+                    <th>Özet</th>
+                    <th class="text-center" style="width:90px">Görüntülenme</th>
+                    <th style="width:110px">Tarih</th>
+                    <th class="text-center" style="width:80px">Durum</th>
+                    <th class="text-end" style="width:100px">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for blog in blogs %}
+                <tr>
+                    <td class="text-muted small">{{ blog.id }}</td>
+                    <td>
+                        {% if blog.image_url %}
+                        <img src="/{{ blog.image_url }}" alt=""
+                             style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid #e2e8f0;">
+                        {% else %}
+                        <div style="width:44px;height:44px;border-radius:6px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;">
+                            <i class="fas fa-image text-muted"></i>
+                        </div>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="fw-semibold">{{ blog.title }}</span>
+                        <div class="text-muted small font-monospace">/blog/{{ blog.slug }}</div>
+                    </td>
+                    <td class="text-muted small" style="max-width:220px;">
+                        {{ blog.summary|default('')|slice(0,80) }}{% if blog.summary|length > 80 %}…{% endif %}
+                    </td>
+                    <td class="text-center">
+                        <span class="badge bg-light text-dark border">
+                            <i class="fas fa-eye me-1 text-muted"></i>{{ blog.view_count|default(0) }}
+                        </span>
+                    </td>
+                    <td class="text-muted small">{{ blog.created_at|date('d.m.Y') }}</td>
+                    <td class="text-center">
+                        {% if blog.is_active %}
+                            <span class="badge bg-success">Aktif</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pasif</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="/admin/blogs/{{ blog.id }}/edit"
+                           class="btn btn-sm btn-outline-primary me-1" title="Düzenle">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="/admin/blogs/{{ blog.id }}/delete"
+                           class="btn btn-sm btn-outline-danger" title="Sil"
+                           onclick="return confirm('Bu yazıyı silmek istediğinize emin misiniz?')">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-5">
+                        <i class="fas fa-blog fa-2x mb-3 d-block opacity-25"></i>
+                        Henüz blog yazısı eklenmemiş.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

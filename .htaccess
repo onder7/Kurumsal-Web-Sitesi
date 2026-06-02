@@ -1,0 +1,25 @@
+<IfModule mod_rewrite.c>
+    # Enable rewrite engine
+    RewriteEngine On
+    RewriteBase /
+
+    # Avoid rewriting requests that already point to /public/
+    RewriteCond %{REQUEST_URI} !^/public/
+
+    # If the requested resource exists in project root, serve it directly
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d
+    RewriteRule ^ - [L]
+
+    # Redirect root requests to /public/
+    RewriteRule ^$ /public/ [L]
+
+    # Otherwise forward all requests to the public folder
+    RewriteRule ^(.*)$ /public/$1 [L]
+</IfModule>
+
+# Prevent directory listings
+Options -Indexes
+
+# Prefer the app front controller when present
+DirectoryIndex public/index.php index.php

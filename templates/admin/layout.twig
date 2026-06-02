@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>{% block title %}Yönetim Paneli{% endblock %} - Mikrop Bilgisayar</title>
+    
+    <link href="/assets/img/favicon.png" rel="icon" type="image/x-icon"/>
+    
+    <!-- CSS assets -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="/assets/css/all-fontawesome.min.css" rel="stylesheet"/>
+    
+    <style>
+        :root {
+            --sidebar-width: 260px;
+            --primary-color: #1e293b;
+            --secondary-color: #3b82f6;
+            --accent-color: #0f172a;
+            --bg-color: #f8fafc;
+            --card-border: rgba(0,0,0,0.05);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #wrapper {
+            display: flex;
+            width: 100%;
+            align-items: stretch;
+            flex: 1;
+        }
+
+        /* Sidebar Styles */
+        #sidebar {
+            min-width: var(--sidebar-width);
+            max-width: var(--sidebar-width);
+            background: var(--primary-color);
+            color: #fff;
+            transition: all 0.3s;
+            z-index: 999;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        #sidebar .sidebar-header {
+            padding: 20px;
+            background: var(--accent-color);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        #sidebar .sidebar-header h5 {
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        #sidebar ul.components {
+            padding: 15px 0;
+            flex: 1;
+        }
+
+        #sidebar ul li {
+            padding: 2px 15px;
+        }
+
+        #sidebar ul li a {
+            padding: 12px 15px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        #sidebar ul li a i {
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+        }
+
+        #sidebar ul li a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        #sidebar ul li.active > a {
+            color: #fff;
+            background: var(--secondary-color);
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+        }
+
+        #sidebar .sidebar-footer {
+            padding: 15px;
+            background: var(--accent-color);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Main Content Styles */
+        #content {
+            width: 100%;
+            padding: 30px;
+            min-height: 100vh;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar-admin {
+            padding: 15px 25px;
+            background: #fff;
+            border: none;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card {
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+            transition: transform 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+
+        .card-header {
+            background-color: #fff;
+            border-bottom: 1px solid var(--card-border);
+            padding: 15px 20px;
+            font-weight: 600;
+            border-top-left-radius: 12px !important;
+            border-top-right-radius: 12px !important;
+        }
+
+        .btn {
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        .btn-primary:hover {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .table-responsive {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            border-bottom-width: 1px;
+            padding: 12px 20px;
+        }
+
+        .table td {
+            padding: 14px 20px;
+            vertical-align: middle;
+        }
+
+        .badge {
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            #sidebar {
+                margin-left: calc(-1 * var(--sidebar-width));
+            }
+            #sidebar.active {
+                margin-left: 0;
+            }
+            #sidebarCollapse span {
+                display: none;
+            }
+        }
+    </style>
+    {% block styles %}{% endblock %}
+</head>
+<body>
+
+    <div id="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar">
+            <div class="sidebar-header d-flex align-items-center justify-content-between">
+                <h5>Mikrop Panel</h5>
+                <button type="button" id="sidebarCollapseMobile" class="btn btn-link text-white d-md-none p-0">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li class="{% if current_route == '/admin' %}active{% endif %}">
+                    <a href="/admin">
+                        <i class="fas fa-tachometer-alt"></i> Panel Anasayfa
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/messages' %}active{% endif %}">
+                    <a href="/admin/messages">
+                        <i class="fas fa-envelope"></i> Mesajlar
+                        {% if unread_messages_count > 0 %}
+                            <span class="badge bg-danger ms-auto">{{ unread_messages_count }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/newsletter' %}active{% endif %}">
+                    <a href="/admin/newsletter">
+                        <i class="fas fa-paper-plane"></i> Bülten Aboneleri
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/services' and not (current_route starts with '/admin/service-categories') %}active{% endif %}">
+                    <a href="/admin/services">
+                        <i class="fas fa-concierge-bell"></i> Hizmetler
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/service-categories' %}active{% endif %}">
+                    <a href="/admin/service-categories" style="padding-left: 2rem;">
+                        <i class="fas fa-tags"></i> Hizmet Kategorileri
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/products' %}active{% endif %}">
+                    <a href="/admin/products">
+                        <i class="fas fa-boxes"></i> Ürünler
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/blogs' %}active{% endif %}">
+                    <a href="/admin/blogs">
+                        <i class="fas fa-blog"></i> Bloglar
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/testimonials' %}active{% endif %}">
+                    <a href="/admin/testimonials">
+                        <i class="fas fa-quote-left"></i> Referans Yorumları
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/homepage' %}active{% endif %}">
+                    <a href="/admin/homepage">
+                        <i class="fas fa-home"></i> Ana Sayfa İçeriği
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/menu' %}active{% endif %}">
+                    <a href="/admin/menu">
+                        <i class="fas fa-bars"></i> Menü Yönetimi
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/pages' %}active{% endif %}">
+                    <a href="/admin/pages">
+                        <i class="fas fa-file-alt"></i> Kurumsal Sayfalar
+                    </a>
+                </li>
+                <li class="{% if current_route starts with '/admin/settings' %}active{% endif %}">
+                    <a href="/admin/settings">
+                        <i class="fas fa-cog"></i> Ayarlar
+                    </a>
+                </li>
+                <li class="mt-4">
+                    <a href="/" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> Siteyi Görüntüle
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="d-flex align-items-center">
+                    <div class="ms-2">
+                        <p class="mb-0 text-white font-weight-bold">{{ session.admin_username }}</p>
+                        <span style="font-size: 0.75rem;">Yönetici</span>
+                    </div>
+                    <a href="/admin/logout" class="ms-auto text-danger" title="Çıkış Yap">
+                        <i class="fas fa-sign-out-alt fa-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <!-- Top Navbar -->
+            <nav class="navbar-admin">
+                <div class="d-flex align-items-center">
+                    <button type="button" id="sidebarCollapse" class="btn btn-outline-secondary me-3 d-none d-md-inline-block">
+                        <i class="fas fa-align-left"></i>
+                    </button>
+                    <button type="button" id="sidebarCollapseMobileBtn" class="btn btn-outline-secondary me-3 d-md-none">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h4 class="mb-0 text-dark font-weight-bold">{% block page_header %}Yönetim Paneli{% endblock %}</h4>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <a class="dropdown-toggle text-dark text-decoration-none" href="#" role="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle fa-lg me-1"></i> {{ session.admin_username }}
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="/admin/settings"><i class="fas fa-cog fa-sm fa-fw me-2 text-gray-400"></i> Ayarlar</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="/admin/logout"><i class="fas fa-sign-out-alt fa-sm fa-fw me-2"></i> Çıkış Yap</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Flash Messages -->
+            {% if session.flash %}
+            <div class="alert alert-{{ session.flash.type }} alert-dismissible fade show shadow-sm border-0 mb-4" role="alert" style="border-radius: 12px;">
+                <div class="d-flex align-items-center">
+                    {% if session.flash.type == 'success' %}
+                        <i class="fas fa-check-circle fa-lg me-2"></i>
+                    {% elseif session.flash.type == 'danger' %}
+                        <i class="fas fa-exclamation-circle fa-lg me-2"></i>
+                    {% else %}
+                        <i class="fas fa-info-circle fa-lg me-2"></i>
+                    {% endif %}
+                    <div>{{ session.flash.message|raw }}</div>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+
+            <!-- Main Content Area -->
+            <div class="flex-grow-1">
+                {% block content %}{% endblock %}
+            </div>
+
+            <!-- Footer -->
+            <footer class="mt-5 pt-3 border-top text-muted" style="font-size: 0.85rem;">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span>&copy; {{ "now"|date("Y") }} Mikrop Bilgisayar Yönetim Paneli</span>
+                    <span>Tüm Hakları Saklıdır.</span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- JS assets -->
+    <script src="/assets/js/jquery-3.7.1.min.js"></script>
+    <script src="/assets/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        $(document).ready(function () {
+            $('#sidebarCollapse, #sidebarCollapseMobileBtn').on('click', function () {
+                $('#sidebar').toggleClass('active');
+            });
+            $('#sidebarCollapseMobile').on('click', function () {
+                $('#sidebar').removeClass('active');
+            });
+
+            // Set active sidebar item based on current URL path
+            var path = window.location.pathname;
+            $('#sidebar ul.components li').removeClass('active');
+            $('#sidebar ul.components li a').each(function() {
+                var href = $(this).attr('href');
+                if (href && (path === href || (href !== '/admin' && href !== '/' && path.startsWith(href)))) {
+                    $(this).closest('li').addClass('active');
+                } else if (href === '/admin' && path === '/admin') {
+                    $(this).closest('li').addClass('active');
+                }
+            });
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

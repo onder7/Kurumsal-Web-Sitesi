@@ -1,0 +1,70 @@
+{% extends "layout.twig" %}
+
+{% block title %}Hizmetlerimiz | {{ settings.site_title }}{% endblock %}
+
+{% block content %}
+<!-- breadcrumb -->
+<div class="site-breadcrumb" style="background: url(/assets/img/bg.jpg); background-size: cover; background-position: center; padding: 80px 0; position: relative;">
+ <div class="container text-center">
+  <h2 class="breadcrumb-title text-white" style="font-size: 36px; font-weight: 700; margin-bottom: 10px;">Hizmetlerimiz</h2>
+  <ul class="breadcrumb-menu list-unstyled d-flex justify-content-center m-0" style="gap: 10px;">
+   <li><a href="/" class="text-white">Anasayfa</a></li>
+   <li class="text-white-50">/</li>
+   <li class="text-primary">Hizmetlerimiz</li>
+  </ul>
+ </div>
+</div>
+<!-- breadcrumb end -->
+
+<!-- services list -->
+<div class="services-page py-120 sa-bg">
+ <div class="container">
+  {% for cat in categories %}
+   <div class="category-block mb-80">
+    <div class="site-heading mb-40">
+     <span class="site-title-tagline">
+      <i class="fas fa-bring-forward"></i> {{ cat.name }}
+     </span>
+     <h3 class="text-white mt-10">{{ cat.name }} Çözümlerimiz</h3>
+     <p class="text-white-50">{{ cat.description }}</p>
+    </div>
+    
+    <div class="row g-4">
+     {% if grouped_services[cat.id] is defined and grouped_services[cat.id]|length > 0 %}
+      {% for srv in grouped_services[cat.id] %}
+       <div class="col-md-6 col-lg-4">
+        <div class="service-item bg-dark bg-opacity-50 p-4 border border-secondary border-opacity-25 rounded h-100 d-flex flex-column justify-content-between">
+         <div>
+          <div class="service-icon mb-20" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); rounded: 8px;">
+           <img alt="" src="/{{ srv.image_url }}" style="max-height: 40px;"/>
+          </div>
+          <h4 class="text-white mb-15">
+           <a href="/hizmetler/{{ srv.slug }}" class="text-white text-hover-primary">{{ srv.title }}</a>
+          </h4>
+          <p class="text-white-50 mb-20" style="font-size: 14px;">
+           {{ srv.brief_description }}
+          </p>
+         </div>
+         <div class="service-arrow">
+          <a class="service-btn" href="/hizmetler/{{ srv.slug }}">
+           <i class="far fa-arrow-right"></i>
+          </a>
+         </div>
+        </div>
+       </div>
+      {% endfor %}
+     {% else %}
+      <div class="col-12">
+       <p class="text-white-50">Bu kategori altında henüz hizmet eklenmemiştir.</p>
+      </div>
+     {% endif %}
+    </div>
+   </div>
+   
+   {% if not loop.last %}
+    <hr class="border-secondary opacity-25 my-5">
+   {% endif %}
+  {% endfor %}
+ </div>
+</div>
+{% endblock %}

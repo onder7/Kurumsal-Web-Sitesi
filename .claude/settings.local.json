@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sqlite3 mikrop_bilgisayar.db \"SELECT id, slug, title, is_active FROM pages ORDER BY id;\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \".schema services\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \".schema service_categories\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \"SELECT id, name, slug FROM service_categories ORDER BY id;\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \".schema blogs\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \"SELECT name, sql FROM sqlite_master WHERE type=''table'' AND name IN \\(''blogs'',''services'',''products''\\);\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \"SELECT name, sql FROM sqlite_master WHERE type=''table'' AND name=''blogs'';\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \"SELECT * FROM blogs LIMIT 1;\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \".tables\")",
+      "Bash(sqlite3 c:/wamp64/www/claude/mikrop_bilgisayar.db \"SELECT name, sql FROM sqlite_master WHERE type=''table'' AND name=''blog_posts'';\")"
+    ]
+  }
+}

@@ -1,0 +1,250 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Panel Anasayfa{% endblock %}
+{% block page_header %}Genel Durum{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <!-- Stat Card: Unread Messages -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-danger bg-opacity-10 text-danger p-3 rounded-3 me-3">
+                    <i class="far fa-envelope fa-2x"></i>
+                </div>
+                <div>
+                    <h6 class="card-subtitle text-muted mb-1">Yeni Mesajlar</h6>
+                    <h3 class="card-title mb-0 font-weight-bold">{{ unread_count }}</h3>
+                    <a href="/admin/messages" class="text-danger text-decoration-none font-weight-medium" style="font-size: 0.85rem;">
+                        Mesajları Oku <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat Card: Services -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-3 me-3">
+                    <i class="far fa-concierge-bell fa-2x"></i>
+                </div>
+                <div>
+                    <h6 class="card-subtitle text-muted mb-1">Hizmetlerimiz</h6>
+                    <h3 class="card-title mb-0 font-weight-bold">{{ service_count }}</h3>
+                    <a href="/admin/services" class="text-primary text-decoration-none font-weight-medium" style="font-size: 0.85rem;">
+                        Hizmetleri Yönet <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat Card: Products -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-success bg-opacity-10 text-success p-3 rounded-3 me-3">
+                    <i class="far fa-boxes fa-2x"></i>
+                </div>
+                <div>
+                    <h6 class="card-subtitle text-muted mb-1">Ürün & Çözüm</h6>
+                    <h3 class="card-title mb-0 font-weight-bold">{{ product_count }}</h3>
+                    <a href="/admin/products" class="text-success text-decoration-none font-weight-medium" style="font-size: 0.85rem;">
+                        Ürünleri Yönet <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stat Card: Blog Posts -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4 d-flex align-items-center">
+                <div class="bg-warning bg-opacity-10 text-warning p-3 rounded-3 me-3">
+                    <i class="far fa-blog fa-2x"></i>
+                </div>
+                <div>
+                    <h6 class="card-subtitle text-muted mb-1">Blog Yazıları</h6>
+                    <h3 class="card-title mb-0 font-weight-bold">{{ blog_count }}</h3>
+                    <a href="/admin/blogs" class="text-warning text-decoration-none font-weight-medium" style="font-size: 0.85rem;">
+                        Blogları Yönet <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Recent Messages -->
+    <div class="col-12 col-lg-8">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white d-flex align-items-center justify-content-between">
+                <h5 class="mb-0 text-dark font-weight-bold"><i class="far fa-envelope-open me-2 text-primary"></i> Son Gelen Mesajlar</h5>
+                <a href="/admin/messages" class="btn btn-sm btn-outline-primary">Tümünü Gör</a>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Gönderen</th>
+                                <th>Konu</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th class="text-end">İşlem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if messages|length > 0 %}
+                                {% for msg in messages %}
+                                <tr class="{% if not msg.is_read %}table-light font-weight-bold{% endif %}">
+                                    <td>
+                                        <div class="font-weight-bold">{{ msg.full_name }}</div>
+                                        <small class="text-muted">{{ msg.email }}</small>
+                                    </td>
+                                    <td>
+                                        <div class="text-truncate" style="max-width: 200px;">{{ msg.subject }}</div>
+                                    </td>
+                                    <td>
+                                        <small>{{ msg.created_at|date("d.m.Y H:i") }}</small>
+                                    </td>
+                                    <td>
+                                        {% if msg.is_read %}
+                                            <span class="badge bg-success bg-opacity-10 text-success"><i class="fas fa-check me-1"></i> Okundu</span>
+                                        {% else %}
+                                            <span class="badge bg-danger bg-opacity-10 text-danger animate-pulse"><i class="fas fa-envelope me-1"></i> Yeni</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-sm btn-light text-primary" data-bs-toggle="modal" data-bs-target="#msgModal{{ msg.id }}" title="Oku">
+                                                <i class="far fa-eye"></i>
+                                            </button>
+                                            {% if not msg.is_read %}
+                                                <a href="/admin/messages/{{ msg.id }}/read" class="btn btn-sm btn-light text-success" title="Okundu İşaretle">
+                                                    <i class="far fa-check-circle"></i>
+                                                </a>
+                                            {% endif %}
+                                            <a href="/admin/messages/{{ msg.id }}/delete" onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?')" class="btn btn-sm btn-light text-danger" title="Sil">
+                                                <i class="far fa-trash-alt"></i>
+                                            </a>
+                                        </div>
+
+                                        <!-- Message Detail Modal -->
+                                        <div class="modal fade text-start" id="msgModal{{ msg.id }}" tabindex="-1" aria-labelledby="msgModalLabel{{ msg.id }}" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-content" style="border-radius: 12px; border: none; overflow: hidden;">
+                                                    <div class="modal-header bg-light">
+                                                        <h6 class="modal-title font-weight-bold" id="msgModalLabel{{ msg.id }}">
+                                                            <i class="far fa-envelope-open me-2 text-primary"></i> Mesaj Detayı
+                                                        </h6>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                                                    </div>
+                                                    <div class="modal-body p-4">
+                                                        <div class="mb-3">
+                                                            <strong class="text-muted d-block" style="font-size: 0.75rem;">GÖNDEREN</strong>
+                                                            <span class="text-dark">{{ msg.full_name }}</span>
+                                                        </div>
+                                                        <div class="row mb-3">
+                                                            <div class="col-6">
+                                                                <strong class="text-muted d-block" style="font-size: 0.75rem;">E-POSTA</strong>
+                                                                <a href="mailto:{{ msg.email }}" class="text-primary text-decoration-none">{{ msg.email }}</a>
+                                                            </div>
+                                                            <div class="col-6">
+                                                                <strong class="text-muted d-block" style="font-size: 0.75rem;">TELEFON</strong>
+                                                                <span>{{ msg.phone ?: '-' }}</span>
+                                                            </div>
+                                                        </div>
+                                                        <div class="mb-3">
+                                                            <strong class="text-muted d-block" style="font-size: 0.75rem;">KONU</strong>
+                                                            <span class="text-dark">{{ msg.subject }}</span>
+                                                        </div>
+                                                        <div class="mb-3 p-3 bg-light rounded-3">
+                                                            <strong class="text-muted d-block mb-1" style="font-size: 0.75rem;">MESAJ</strong>
+                                                            <p class="mb-0 text-dark" style="white-space: pre-line; line-height: 1.6;">{{ msg.message }}</p>
+                                                        </div>
+                                                        <div class="text-muted" style="font-size: 0.8rem;">
+                                                            <i class="far fa-clock me-1"></i> Gönderim Tarihi: {{ msg.created_at|date("d.m.Y H:i:s") }}
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer bg-light border-0">
+                                                        {% if not msg.is_read %}
+                                                            <a href="/admin/messages/{{ msg.id }}/read" class="btn btn-success"><i class="fas fa-check me-1"></i> Okundu Olarak İşaretle</a>
+                                                        {% endif %}
+                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted py-4">
+                                        <i class="far fa-folder-open fa-2x d-block mb-2"></i>
+                                        Yeni mesaj bulunmuyor.
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="col-12 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0 text-dark font-weight-bold"><i class="far fa-star me-2 text-primary"></i> Hızlı İşlemler</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-3">
+                    <a href="/admin/services/create" class="btn btn-outline-primary text-start p-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-concierge-bell fa-lg me-3 text-primary"></i>
+                            <div>
+                                <h6 class="mb-0 font-weight-bold">Yeni Hizmet Ekle</h6>
+                                <small class="text-muted">Kurumsal hizmetleri yönetin</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/admin/products/create" class="btn btn-outline-success text-start p-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-boxes fa-lg me-3 text-success"></i>
+                            <div>
+                                <h6 class="mb-0 font-weight-bold">Yeni Ürün Ekle</h6>
+                                <small class="text-muted">Çözüm ve ürün portföyünü güncelleyin</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/admin/blogs/create" class="btn btn-outline-warning text-start p-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-blog fa-lg me-3 text-warning"></i>
+                            <div>
+                                <h6 class="mb-0 font-weight-bold">Yeni Blog Paylaş</h6>
+                                <small class="text-muted">Duyuru veya haber yayınlayın</small>
+                            </div>
+                        </div>
+                    </a>
+                    <a href="/admin/settings" class="btn btn-outline-dark text-start p-3">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-cog fa-lg me-3 text-dark"></i>
+                            <div>
+                                <h6 class="mb-0 font-weight-bold">Sistem Ayarları</h6>
+                                <small class="text-muted">İletişim, başlık ve sosyal medya</small>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

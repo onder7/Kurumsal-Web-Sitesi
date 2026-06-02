@@ -1,0 +1,98 @@
+{% extends "layout.twig" %}
+
+{% block title %}{{ service.title }} | {{ settings.site_title }}{% endblock %}
+
+{% block content %}
+<!-- breadcrumb -->
+<div class="site-breadcrumb" style="background: url(/assets/img/bg.jpg); background-size: cover; background-position: center; padding: 80px 0; position: relative;">
+ <div class="container text-center">
+  <h2 class="breadcrumb-title text-white" style="font-size: 36px; font-weight: 700; margin-bottom: 10px;">{{ service.title }}</h2>
+  <ul class="breadcrumb-menu list-unstyled d-flex justify-content-center m-0" style="gap: 10px;">
+   <li><a href="/" class="text-white">Anasayfa</a></li>
+   <li class="text-white-50">/</li>
+   <li><a href="/hizmetler" class="text-white">Hizmetlerimiz</a></li>
+   <li class="text-white-50">/</li>
+   <li class="text-primary">{{ service.title }}</li>
+  </ul>
+ </div>
+</div>
+<!-- breadcrumb end -->
+
+<!-- service detail -->
+<div class="service-details py-120">
+ <div class="container">
+  <div class="row">
+   <!-- Sidebar -->
+   <div class="col-lg-4">
+    <div class="service-sidebar bg-light p-4 rounded shadow-sm mb-40">
+     <h4 class="mb-20 text-dark border-bottom pb-2">Tüm Hizmetlerimiz</h4>
+     <ul class="service-category list-unstyled m-0">
+      {% for other in other_services %}
+       <li class="mb-10">
+        <a href="/hizmetler/{{ other.slug }}" class="d-flex justify-content-between align-items-center p-3 rounded text-decoration-none {% if other.id == service.id %}bg-primary text-white{% else %}bg-white{% endif %}" style="{% if other.id != service.id %}color: #1e293b !important;{% endif %}">
+         <span>{{ other.title }}</span>
+         <i class="far fa-arrow-right"></i>
+        </a>
+       </li>
+      {% endfor %}
+     </ul>
+    </div>
+    
+    <div class="service-sidebar-banner bg-dark text-white p-4 rounded shadow-sm text-center" style="background: url(/assets/img/bg.jpg) no-repeat center center; background-size: cover; position: relative;">
+     <div class="bg-black bg-opacity-75 p-3 rounded">
+      <i class="fal fa-headset fa-3x text-primary mb-20"></i>
+      <h4>Uzman Desteği Alın</h4>
+      <p class="mb-20 text-white-50">Sistemlerinizi güvenceye almak için uzmanlarımızla hemen iletişime geçin.</p>
+      <a href="tel:{{ settings.phone|replace({' ': '', '(': '', ')': '', '-': ''}) }}" class="theme-btn">{{ settings.phone }}</a>
+     </div>
+    </div>
+   </div>
+   
+   <!-- Main Content -->
+   <div class="col-lg-8">
+    <div class="service-details-wrap bg-white p-4 rounded shadow-sm">
+     <div class="service-details-img mb-30 text-center bg-light p-4 rounded">
+      <img alt="" src="/{{ service.image_url }}" style="max-height: 120px;"/>
+     </div>
+     <div class="service-details-content">
+      <span class="badge bg-primary mb-10">{{ service.category_name }}</span>
+      <h3 class="mb-20">{{ service.title }}</h3>
+      <div class="service-description mb-40">
+       {{ service.content|raw }}
+      </div>
+      
+      <!-- Quote Form -->
+      <div class="service-quote-form p-4 bg-light rounded mt-50">
+       <h4 class="mb-20 text-dark">Bu Hizmet İçin Teklif Alın</h4>
+       <p class="mb-20 text-muted">Aşağıdaki formu doldurarak ilgili hizmet hakkında fiyat teklifi ve teknik bilgi talep edebilirsiniz.</p>
+       
+       <form action="/iletisim" method="POST">
+        <div class="row">
+         <div class="col-md-6 mb-3">
+          <input type="text" name="full_name" class="form-control" placeholder="Adınız Soyadınız" required />
+         </div>
+         <div class="col-md-6 mb-3">
+          <input type="email" name="email" class="form-control" placeholder="E-posta Adresiniz" required />
+         </div>
+         <div class="col-md-6 mb-3">
+          <input type="text" name="phone" class="form-control" placeholder="Telefon Numaranız" />
+         </div>
+         <div class="col-md-6 mb-3">
+          <input type="text" name="subject" class="form-control" value="Teklif Talebi: {{ service.title }}" readonly required />
+         </div>
+         <div class="col-12 mb-3">
+          <textarea name="message" class="form-control" rows="4" placeholder="İhtiyaçlarınızı kısaca belirtin..." required></textarea>
+         </div>
+         <div class="col-12">
+          <button type="submit" class="theme-btn">Talep Gönder <i class="fas fa-paper-plane"></i></button>
+         </div>
+        </div>
+       </form>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+{% endblock %}

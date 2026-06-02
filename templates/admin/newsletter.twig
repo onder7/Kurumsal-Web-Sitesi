@@ -1,0 +1,183 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Bülten Yönetimi{% endblock %}
+{% block page_header %}Bülten Yönetimi{% endblock %}
+
+{% block content %}
+
+{# İstatistik kartları #}
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm text-center py-3">
+            <div class="fs-2 fw-bold text-primary">{{ subscribers|length }}</div>
+            <div class="text-muted small">Toplam Abone</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm text-center py-3">
+            <div class="fs-2 fw-bold text-success">{{ active_count }}</div>
+            <div class="text-muted small">Aktif Abone</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card border-0 shadow-sm text-center py-3">
+            <div class="fs-2 fw-bold text-secondary">{{ campaigns|length }}</div>
+            <div class="text-muted small">Toplam Kampanya</div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3 d-flex align-items-center justify-content-center gap-2">
+        <a href="/admin/newsletter/compose" class="btn btn-primary flex-grow-1">
+            <i class="fas fa-pen me-1"></i> Yeni Bülten
+        </a>
+        {% if subscribers %}
+        <a href="/admin/newsletter/export" class="btn btn-outline-success" title="CSV İndir">
+            <i class="fas fa-file-csv"></i>
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+{# Sekmeler #}
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white p-0">
+        <ul class="nav nav-tabs border-bottom-0" id="nlTab">
+            <li class="nav-item">
+                <button class="nav-link py-3 px-4 {{ active_tab != 'campaigns' ? 'active' : '' }}"
+                        data-bs-toggle="tab" data-bs-target="#tab-subscribers" type="button">
+                    <i class="fas fa-users me-2 text-primary"></i>Aboneler
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link py-3 px-4 {{ active_tab == 'campaigns' ? 'active' : '' }}"
+                        data-bs-toggle="tab" data-bs-target="#tab-campaigns" type="button">
+                    <i class="fas fa-paper-plane me-2 text-success"></i>Kampanyalar
+                </button>
+            </li>
+        </ul>
+    </div>
+
+    <div class="tab-content">
+
+        {# ---- Aboneler ---- #}
+        <div class="tab-pane {{ active_tab != 'campaigns' ? 'show active' : '' }}" id="tab-subscribers">
+            {% if subscribers %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>E-posta</th>
+                            <th>Abone Tarihi</th>
+                            <th class="text-center" style="width:100px;">Durum</th>
+                            <th class="text-center" style="width:100px;">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in subscribers %}
+                        <tr>
+                            <td class="text-muted small">{{ loop.index }}</td>
+                            <td class="fw-semibold">{{ s.email }}</td>
+                            <td class="text-muted small">{{ s.subscribed_at|date('d.m.Y H:i') }}</td>
+                            <td class="text-center">
+                                <a href="/admin/newsletter/{{ s.id }}/toggle"
+                                   class="badge text-decoration-none {{ s.is_active ? 'bg-success' : 'bg-secondary' }}"
+                                   title="{{ s.is_active ? 'Pasife al' : 'Aktife al' }}">
+                                    {{ s.is_active ? 'Aktif' : 'Pasif' }}
+                                </a>
+                            </td>
+                            <td class="text-center">
+                                <a href="/admin/newsletter/{{ s.id }}/delete"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('{{ s.email }} silinsin mi?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="fas fa-envelope-open fa-3x mb-3 opacity-25"></i>
+                <p class="mb-0">Henüz abone yok.</p>
+                <small>Footer'daki bülten formu üzerinden abonelikler buraya düşecek.</small>
+            </div>
+            {% endif %}
+        </div>
+
+        {# ---- Kampanyalar ---- #}
+        <div class="tab-pane {{ active_tab == 'campaigns' ? 'show active' : '' }}" id="tab-campaigns">
+            {% if campaigns %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Konu</th>
+                            <th>Oluşturulma</th>
+                            <th class="text-center" style="width:90px;">Durum</th>
+                            <th class="text-center" style="width:90px;">Gönderim</th>
+                            <th class="text-center" style="width:150px;">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in campaigns %}
+                        <tr>
+                            <td class="fw-semibold">{{ c.subject }}</td>
+                            <td class="text-muted small">{{ c.created_at|date('d.m.Y H:i') }}</td>
+                            <td class="text-center">
+                                {% if c.status == 'sent' %}
+                                    <span class="badge bg-success">Gönderildi</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">Taslak</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-center text-muted small">
+                                {% if c.status == 'sent' %}
+                                    {{ c.sent_count }} kişi<br>
+                                    <span style="font-size:.75rem;">{{ c.sent_at|date('d.m.Y') }}</span>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td class="text-center">
+                                {% if c.status == 'draft' %}
+                                <a href="/admin/newsletter/compose/{{ c.id }}" class="btn btn-sm btn-outline-primary me-1" title="Düzenle">
+                                    <i class="fas fa-pen"></i>
+                                </a>
+                                <a href="/admin/newsletter/{{ c.id }}/send"
+                                   class="btn btn-sm btn-success me-1"
+                                   title="Gönder"
+                                   onclick="return confirm('{{ active_count }} aktif aboneye gönderilsin mi?')">
+                                    <i class="fas fa-paper-plane"></i>
+                                </a>
+                                <a href="/admin/newsletter/{{ c.id }}/delete-campaign"
+                                   class="btn btn-sm btn-outline-danger"
+                                   title="Sil"
+                                   onclick="return confirm('Taslak silinsin mi?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                                {% else %}
+                                <span class="text-muted small">—</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-5 text-muted">
+                <i class="fas fa-paper-plane fa-3x mb-3 opacity-25"></i>
+                <p class="mb-0">Henüz kampanya oluşturulmadı.</p>
+                <a href="/admin/newsletter/compose" class="btn btn-primary btn-sm mt-3">
+                    <i class="fas fa-plus me-1"></i>İlk Bülteni Yaz
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,31 +1,41 @@
 {% extends "layout.twig" %}
 
 {% block content %}
+{# Twig macro for highlighted title: replaces the highlight word with <span> #}
+{% macro hl_title(title, hl) %}
+    {% if hl and hl in title %}
+        {{ title|replace({(hl): '<span>' ~ hl ~ '</span>'})|raw }}
+    {% else %}
+        {{ title }}
+    {% endif %}
+{% endmacro %}
+{% import _self as m %}
+
 <!-- hero slider -->
 {% if settings.show_hero is not defined or settings.show_hero != '0' %}
 <div class="hero-section">
  <div class="hero-slider owl-carousel owl-theme">
-  <div class="hero-single" style="background: url(/assets/img/bg.jpg)">
+  <div class="hero-single" style="background: url({{ settings.hero1_bg ? '/' ~ settings.hero1_bg : '/assets/img/bg.jpg' }})">
    <div class="container">
     <div class="row align-items-center">
      <div class="col-md-9 col-lg-8">
       <div class="hero-content">
        <h6 class="hero-sub-title" data-animation="fadeInUp" data-delay=".25s">
-        Güvenilir Teknoloji Ortağınız
+        {{ settings.hero1_sub|default('Güvenilir Teknoloji Ortağınız') }}
        </h6>
        <h1 class="hero-title" data-animation="fadeInUp" data-delay=".50s">
-        Kurumsal <span>Bilişim</span> Çözümleri
+        {{ m.hl_title(settings.hero1_title|default('Kurumsal Bilişim Çözümleri'), settings.hero1_title_hl|default('Bilişim')) }}
        </h1>
        <p data-animation="fadeInUp" data-delay=".75s">
-        Sunucu kurulumu, lisanslama, bulut altyapısı ve 7/24 kesintisiz teknik destek hizmetlerimizle işletmenizin dijital dönüşümünü güvenle yönetiyoruz.
+        {{ settings.hero1_desc|default('Sunucu kurulumu, lisanslama, bulut altyapısı ve 7/24 kesintisiz teknik destek hizmetlerimizle işletmenizin dijital dönüşümünü güvenle yönetiyoruz.') }}
        </p>
        <div class="hero-btn" data-animation="fadeInUp" data-delay="1s">
-        <a class="theme-btn" href="/kurumsal/hakkimizda">
-         Hakkımızda Daha Fazlası
+        <a class="theme-btn" href="{{ settings.hero1_btn1_url|default('/kurumsal/hakkimizda') }}">
+         {{ settings.hero1_btn1_text|default('Hakkımızda Daha Fazlası') }}
          <i class="fas fa-arrow-right"></i>
         </a>
-        <a class="theme-btn theme-btn2" href="/hizmetler">
-         Hizmetlerimiz
+        <a class="theme-btn theme-btn2" href="{{ settings.hero1_btn2_url|default('/hizmetler') }}">
+         {{ settings.hero1_btn2_text|default('Hizmetlerimiz') }}
          <i class="fas fa-arrow-right"></i>
         </a>
        </div>
@@ -34,27 +44,27 @@
     </div>
    </div>
   </div>
-  <div class="hero-single" style="background: url(/assets/img/bg.jpg)">
+  <div class="hero-single" style="background: url({{ settings.hero2_bg ? '/' ~ settings.hero2_bg : '/assets/img/bg.jpg' }})">
    <div class="container">
     <div class="row align-items-center">
      <div class="col-md-9 col-lg-8">
       <div class="hero-content">
        <h6 class="hero-sub-title" data-animation="fadeInUp" data-delay=".25s">
-        Sıfır Veri Kaybı Garantisi
+        {{ settings.hero2_sub|default('Sıfır Veri Kaybı Garantisi') }}
        </h6>
        <h1 class="hero-title" data-animation="fadeInUp" data-delay=".50s">
-        Siber Güvenlik & <span>Yedekleme</span>
+        {{ m.hl_title(settings.hero2_title|default('Siber Güvenlik & Yedekleme'), settings.hero2_title_hl|default('Yedekleme')) }}
        </h1>
        <p data-animation="fadeInUp" data-delay=".75s">
-        Fidye yazılımlarına (Ransomware) karşı Veeam yedekleme çözümleri ve Fortinet güvenlik duvarları ile ağınızı 7/24 koruyoruz.
+        {{ settings.hero2_desc|default('Fidye yazılımlarına (Ransomware) karşı Veeam yedekleme çözümleri ve Fortinet güvenlik duvarları ile ağınızı 7/24 koruyoruz.') }}
        </p>
        <div class="hero-btn" data-animation="fadeInUp" data-delay="1s">
-        <a class="theme-btn" href="/hizmetler/yonetilen-firewall-ve-ag-guvenligi">
-         Güvenlik Çözümleri
+        <a class="theme-btn" href="{{ settings.hero2_btn1_url|default('/hizmetler/yonetilen-firewall-ve-ag-guvenligi') }}">
+         {{ settings.hero2_btn1_text|default('Güvenlik Çözümleri') }}
          <i class="fas fa-arrow-right"></i>
         </a>
-        <a class="theme-btn theme-btn2" href="/iletisim">
-         Teklif İsteyin
+        <a class="theme-btn theme-btn2" href="{{ settings.hero2_btn2_url|default('/iletisim') }}">
+         {{ settings.hero2_btn2_text|default('Teklif İsteyin') }}
          <i class="fas fa-arrow-right"></i>
         </a>
        </div>
@@ -80,8 +90,8 @@
       <img alt="" src="/assets/img/secure.svg"/>
      </div>
      <div class="feature-content">
-      <h4>Uçtan Uca Güvenlik</h4>
-      <p>Verilerinizi, ağınızı ve sunucularınızı en yüksek standartlarda donanımsal ve yazılımsal katmanlarla koruma altına alıyoruz.</p>
+      <h4>{{ settings.feat1_title|default('Uçtan Uca Güvenlik') }}</h4>
+      <p>{{ settings.feat1_desc|default('Verilerinizi, ağınızı ve sunucularınızı en yüksek standartlarda donanımsal ve yazılımsal katmanlarla koruma altına alıyoruz.') }}</p>
      </div>
     </div>
    </div>
@@ -92,8 +102,8 @@
       <img alt="" src="/assets/img/team.svg"/>
      </div>
      <div class="feature-content">
-      <h4>Uzman Mühendis Kadrosu</h4>
-      <p>Sertifikalı sistem ve güvenlik mühendislerimiz ile BT problemlerinize profesyonel ve hızlı çözümler üretiyoruz.</p>
+      <h4>{{ settings.feat2_title|default('Uzman Mühendis Kadrosu') }}</h4>
+      <p>{{ settings.feat2_desc|default('Sertifikalı sistem ve güvenlik mühendislerimiz ile BT problemlerinize profesyonel ve hızlı çözümler üretiyoruz.') }}</p>
      </div>
     </div>
    </div>
@@ -104,8 +114,8 @@
       <img alt="" src="/assets/img/trusted.svg"/>
      </div>
      <div class="feature-content">
-      <h4>7/24 Kesintisiz Destek</h4>
-      <p>Sözleşmeli SLA reaksiyon süreleri kapsamında, sistem kesintilerine ve arızalara anında müdahale sağlıyoruz.</p>
+      <h4>{{ settings.feat3_title|default('7/24 Kesintisiz Destek') }}</h4>
+      <p>{{ settings.feat3_desc|default('Sözleşmeli SLA reaksiyon süreleri kapsamında, sistem kesintilerine ve arızalara anında müdahale sağlıyoruz.') }}</p>
      </div>
     </div>
    </div>
@@ -134,7 +144,7 @@
       <img alt="" src="/assets/img/01.png"/>
      </div>
      <div class="about-experience">
-      <h1>15+</h1>
+      <h1>{{ settings.about_exp_years|default('15+') }}</h1>
       <div class="about-experience-text">
        Yıllık<br/>Sektör Deneyimi
       </div>
@@ -145,14 +155,14 @@
     <div class="about-right wow fadeInUp" data-wow-delay=".25s" data-wow-duration="1s">
      <div class="site-heading mb-3">
       <span class="site-title-tagline">
-       <i class="fas fa-bring-forward"></i> Hakkımızda
+       <i class="fas fa-bring-forward"></i> {{ settings.about_tagline|default('Hakkımızda') }}
       </span>
       <h2 class="site-title">
-       Geleceğin Teknolojisini <span>Güvenle</span> Entegre Ediyoruz
+       {{ m.hl_title(settings.about_title|default('Geleceğin Teknolojisini Güvenle Entegre Ediyoruz'), settings.about_title_hl|default('Güvenle')) }}
       </h2>
      </div>
      <p class="about-text">
-      Mikrop Bilgisayar, kurumsal firmalara sunucu altyapıları, siber güvenlik denetimleri, bulut entegrasyonu ve teknik SLA destek paketleri sunan deneyimli bir bilişim firmasıdır. Teknolojik altyapınızı kesintisiz ve kararlı hale getirerek işinize odaklanmanızı sağlıyoruz.
+      {{ settings.about_desc|default('Mikrop Bilgisayar, kurumsal firmalara sunucu altyapıları, siber güvenlik denetimleri, bulut entegrasyonu ve teknik SLA destek paketleri sunan deneyimli bir bilişim firmasıdır. Teknolojik altyapınızı kesintisiz ve kararlı hale getirerek işinize odaklanmanızı sağlıyoruz.') }}
      </p>
      <div class="about-list-wrap">
       <ul class="about-list list-unstyled">
@@ -161,8 +171,8 @@
          <img alt="" src="/assets/img/money.svg"/>
         </div>
         <div class="content">
-         <h4>Maliyet Odaklı Çözümler</h4>
-         <p>Gereksiz donanım ve lisans yatırımlarını engelleyerek ihtiyacınız olan en verimli yapıyı kurguluyoruz.</p>
+         <h4>{{ settings.about_item1_title|default('Maliyet Odaklı Çözümler') }}</h4>
+         <p>{{ settings.about_item1_desc|default('Gereksiz donanım ve lisans yatırımlarını engelleyerek ihtiyacınız olan en verimli yapıyı kurguluyoruz.') }}</p>
         </div>
        </li>
        <li>
@@ -170,13 +180,13 @@
          <img alt="" src="/assets/img/trusted.svg"/>
         </div>
         <div class="content">
-         <h4>Gelişmiş Teknolojik Ortaklıklar</h4>
-         <p>Microsoft, Veeam, Fortinet ve Cisco gibi küresel devlerin iş ortağı olarak lisanslama ve desteği tek elden sunuyoruz.</p>
+         <h4>{{ settings.about_item2_title|default('Gelişmiş Teknolojik Ortaklıklar') }}</h4>
+         <p>{{ settings.about_item2_desc|default('Microsoft, Veeam, Fortinet ve Cisco gibi küresel devlerin iş ortağı olarak lisanslama ve desteği tek elden sunuyoruz.') }}</p>
         </div>
        </li>
       </ul>
      </div>
-     <a class="theme-btn mt-4" href="/kurumsal/hakkimizda">
+     <a class="theme-btn mt-4" href="{{ settings.about_btn_url|default('/kurumsal/hakkimizda') }}">
       Detaylı Keşfet
       <i class="fas fa-arrow-right"></i>
      </a>
@@ -198,16 +208,16 @@
    <div class="col-lg-4">
     <div class="site-heading mb-0 wow fadeInLeft" data-wow-delay=".25s">
      <span class="site-title-tagline">
-      <i class="fas fa-bring-forward"></i> Tanıtım Videosu
+      <i class="fas fa-bring-forward"></i> {{ settings.video_tagline|default('Tanıtım Videosu') }}
      </span>
      <h2 class="site-title">
-      Farkımızı <span>Videomuzdan</span> İnceleyin
+      {{ m.hl_title(settings.video_title|default('Farkımızı Videomuzdan İnceleyin'), settings.video_title_hl|default('Videomuzdan')) }}
      </h2>
      <p>
-      Mikrop Bilgisayar'ın sunduğu kurumsal destek süreçleri, veri merkezi yönetimi ve ağ topolojisi yapılandırma standartları hakkında hazırladığımız tanıtım videosunu izleyebilirsiniz.
+      {{ settings.video_desc|default('Mikrop Bilgisayar\'ın sunduğu kurumsal destek süreçleri, veri merkezi yönetimi ve ağ topolojisi yapılandırma standartları hakkında hazırladığımız tanıtım videosunu izleyebilirsiniz.') }}
      </p>
-     <a class="theme-btn mt-20" href="/iletisim">
-      Bizimle Çalışın
+     <a class="theme-btn mt-20" href="{{ settings.video_btn_url|default('/iletisim') }}">
+      {{ settings.video_btn_text|default('Bizimle Çalışın') }}
       <i class="fas fa-arrow-right"></i>
      </a>
     </div>
@@ -217,7 +227,7 @@
      <div class="row align-items-center">
       <div class="col-lg-12">
        <div class="video-wrap">
-        <a class="play-btn popup-youtube" href="https://www.youtube.com/watch?v=ckHzmP1evNU">
+        <a class="play-btn popup-youtube" href="{{ settings.video_youtube_url|default('https://www.youtube.com/watch?v=ckHzmP1evNU') }}">
          <i class="fas fa-play"></i>
         </a>
        </div>
@@ -240,14 +250,14 @@
     <div class="choose-content wow fadeInUp" data-wow-delay=".25s" data-wow-duration="1s">
      <div class="site-heading mb-3">
       <span class="site-title-tagline">
-       <i class="fas fa-bring-forward"></i> Neden Biz?
+       <i class="fas fa-bring-forward"></i> {{ settings.choose_tagline|default('Neden Biz?') }}
       </span>
       <h2 class="site-title">
-       Bilişim Sorunlarınız İçin <span>Her Zaman</span> Hazırız
+       {{ m.hl_title(settings.choose_title|default('Bilişim Sorunlarınız İçin Her Zaman Hazırız'), settings.choose_title_hl|default('Her Zaman')) }}
       </h2>
      </div>
      <p>
-      İşletmelerin siber saldırılara, sunucu çökmelerine veya veri kayıplarına tahammülü yoktur. Mikrop Bilgisayar olarak kararlı altyapılar ve proaktif izleme (monitoring) sistemlerimizle kesintileri henüz oluşmadan önlüyoruz.
+      {{ settings.choose_desc|default('İşletmelerin siber saldırılara, sunucu çökmelerine veya veri kayıplarına tahammülü yoktur. Mikrop Bilgisayar olarak kararlı altyapılar ve proaktif izleme (monitoring) sistemlerimizle kesintileri henüz oluşmadan önlüyoruz.') }}
      </p>
      <div class="choose-wrapper mt-4">
       <div class="choose-item">
@@ -255,8 +265,8 @@
         <img alt="" src="/assets/img/team-2.svg"/>
        </div>
        <div class="choose-item-content">
-        <h4>Uzman Mühendisler</h4>
-        <p>Tüm personelimiz uluslararası geçerliliğe sahip Cisco, Microsoft, Fortinet ve Veeam sertifikalarına sahiptir.</p>
+        <h4>{{ settings.choose_item1_title|default('Uzman Mühendisler') }}</h4>
+        <p>{{ settings.choose_item1_desc|default('Tüm personelimiz uluslararası geçerliliğe sahip Cisco, Microsoft, Fortinet ve Veeam sertifikalarına sahiptir.') }}</p>
        </div>
       </div>
       <div class="choose-item active">
@@ -264,8 +274,8 @@
         <img alt="" src="/assets/img/quality.svg"/>
        </div>
        <div class="choose-item-content">
-        <h4>%100 Memnuniyet ve Kalite</h4>
-        <p>Uyguladığımız projelerde kesintisiz veri kurtarma ve yüksek güvenlik garantisi sunmaktayız.</p>
+        <h4>{{ settings.choose_item2_title|default('%100 Memnuniyet ve Kalite') }}</h4>
+        <p>{{ settings.choose_item2_desc|default('Uyguladığımız projelerde kesintisiz veri kurtarma ve yüksek güvenlik garantisi sunmaktayız.') }}</p>
        </div>
       </div>
       <div class="choose-item">
@@ -273,8 +283,8 @@
         <img alt="" src="/assets/img/trusted.svg"/>
        </div>
        <div class="choose-item-content">
-        <h4>Sektörün Güvenilir Ortağı</h4>
-        <p>15 yılı aşkın süredir Türkiye'nin lider holdinglerinden KOBİ'lerine kadar yüzlerce firmaya hizmet vermekteyiz.</p>
+        <h4>{{ settings.choose_item3_title|default('Sektörün Güvenilir Ortağı') }}</h4>
+        <p>{{ settings.choose_item3_desc|default('15 yılı aşkın süredir Türkiye\'nin lider holdinglerinden KOBİ\'lerine kadar yüzlerce firmaya hizmet vermekteyiz.') }}</p>
        </div>
       </div>
      </div>
@@ -284,10 +294,10 @@
     <div class="choose-img wow fadeInRight" data-wow-delay=".25s" data-wow-duration="1s">
      <div class="row g-4">
       <div class="col-6">
-       <img alt="" class="img-1" src="/assets/img/01_2.jpg"/>
+       <img alt="" class="img-1" src="{{ settings.choose_img1 ? '/' ~ settings.choose_img1 : '/assets/img/01_2.jpg' }}"/>
       </div>
       <div class="col-6">
-       <img alt="" class="img-2" src="/assets/img/02_1.jpg"/>
+       <img alt="" class="img-2" src="{{ settings.choose_img2 ? '/' ~ settings.choose_img2 : '/assets/img/02_1.jpg' }}"/>
       </div>
      </div>
     </div>
@@ -312,8 +322,8 @@
        <img alt="" src="/assets/img/repair-2.svg"/>
       </div>
       <div>
-       <span class="counter" data-count="+" data-speed="3000" data-to="450">450</span>
-       <h6 class="title">+ Tamamlanan Proje</h6>
+       <span class="counter" data-count="+" data-speed="3000" data-to="{{ settings.counter1_value|default('450') }}">{{ settings.counter1_value|default('450') }}</span>
+       <h6 class="title">{{ settings.counter1_label|default('+ Tamamlanan Proje') }}</h6>
       </div>
      </div>
     </div>
@@ -323,8 +333,8 @@
        <img alt="" src="/assets/img/happy.svg"/>
       </div>
       <div>
-       <span class="counter" data-count="+" data-speed="3000" data-to="250">250</span>
-       <h6 class="title">+ Aktif Sözleşmeli Müşteri</h6>
+       <span class="counter" data-count="+" data-speed="3000" data-to="{{ settings.counter2_value|default('250') }}">{{ settings.counter2_value|default('250') }}</span>
+       <h6 class="title">{{ settings.counter2_label|default('+ Aktif Sözleşmeli Müşteri') }}</h6>
       </div>
      </div>
     </div>
@@ -334,8 +344,8 @@
        <img alt="" src="/assets/img/team-2.svg"/>
       </div>
       <div>
-       <span class="counter" data-count="+" data-speed="3000" data-to="25">25</span>
-       <h6 class="title">+ BT Uzmanı Kadromuz</h6>
+       <span class="counter" data-count="+" data-speed="3000" data-to="{{ settings.counter3_value|default('25') }}">{{ settings.counter3_value|default('25') }}</span>
+       <h6 class="title">{{ settings.counter3_label|default('+ BT Uzmanı Kadromuz') }}</h6>
       </div>
      </div>
     </div>
@@ -345,8 +355,8 @@
        <img alt="" src="/assets/img/award.svg"/>
       </div>
       <div>
-       <span class="counter" data-count="+" data-speed="3000" data-to="12">12</span>
-       <h6 class="title">+ Başarı Ödülümüz</h6>
+       <span class="counter" data-count="+" data-speed="3000" data-to="{{ settings.counter4_value|default('12') }}">{{ settings.counter4_value|default('12') }}</span>
+       <h6 class="title">{{ settings.counter4_label|default('+ Başarı Ödülümüz') }}</h6>
       </div>
      </div>
     </div>
@@ -357,6 +367,7 @@
 <!-- counter area end -->
 {% endif %}
 
+{% if settings.show_photo_gallery is not defined or settings.show_photo_gallery != '0' %}
 <!-- photo gallery area -->
 <div class="gallery-area py-120">
  <div class="container">
@@ -364,10 +375,10 @@
    <div class="col-lg-8 mx-auto">
     <div class="site-heading text-center wow fadeInDown" data-wow-delay=".25s" data-wow-duration="1s">
      <span class="site-title-tagline">
-      <i class="fas fa-bring-forward"></i> Fotoğraf Galerisi
+      <i class="fas fa-bring-forward"></i> {{ settings.gallery_tagline|default('Fotoğraf Galerisi') }}
      </span>
      <h2 class="site-title">
-      Sistem ve Altyapı <span>Uygulamalarımız</span>
+      {{ m.hl_title(settings.gallery_title|default('Sistem ve Altyapı Uygulamalarımız'), settings.gallery_title_hl|default('Uygulamalarımız')) }}
      </h2>
      <div class="heading-divider"></div>
     </div>
@@ -414,9 +425,11 @@
  </div>
 </div>
 <!-- gallery-area end -->
+{% endif %}
 
 <!-- team-area removed per request -->
 
+{% if settings.show_faq is not defined or settings.show_faq != '0' %}
 <!-- faq area -->
 <div class="faq-area py-120">
  <div class="container">
@@ -439,7 +452,7 @@
       </h2>
      </div>
      <p class="about-text">
-      Kurumsal bilişim destek süreçlerimiz ve teklif alma adımlarımız hakkında en çok sorulan soruları yanıtladık.
+      {{ settings.faq_intro|default('Kurumsal bilişim destek süreçlerimiz ve teklif alma adımlarımız hakkında en çok sorulan soruları yanıtladık.') }}
      </p>
      <div class="mt-4">
       <div class="accordion" id="accordionExample">
@@ -447,12 +460,12 @@
         <h2 class="accordion-header" id="headingOne">
          <button aria-controls="collapseOne" aria-expanded="true" class="accordion-button" data-bs-target="#collapseOne" data-bs-toggle="collapse" type="button">
           <span><i class="far fa-question"></i></span>
-          Teknik destek reaksiyon süreniz (SLA) nedir?
+          {{ settings.faq1_q|default('Teknik destek reaksiyon süreniz (SLA) nedir?') }}
          </button>
         </h2>
         <div aria-labelledby="headingOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample" id="collapseOne">
          <div class="accordion-body">
-          Sözleşmeli müşterilerimize, arızanın ciddiyetine bağlı olarak 1 saat ile 4 saat arasında değişen garantili müdahale süreleri (SLA) sunuyoruz. Kritik sunucu kesintilerinde acil reaksiyon süremiz 30 dakikadır.
+          {{ settings.faq1_a|default('Sözleşmeli müşterilerimize, arızanın ciddiyetine bağlı olarak 1 saat ile 4 saat arasında değişen garantili müdahale süreleri (SLA) sunuyoruz. Kritik sunucu kesintilerinde acil reaksiyon süremiz 30 dakikadır.') }}
          </div>
         </div>
        </div>
@@ -460,12 +473,12 @@
         <h2 class="accordion-header" id="headingTwo">
          <button aria-controls="collapseTwo" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseTwo" data-bs-toggle="collapse" type="button">
           <span><i class="far fa-question"></i></span>
-          Fidye yazılımlarına karşı nasıl bir güvenlik sağlıyorsunuz?
+          {{ settings.faq2_q|default('Fidye yazılımlarına karşı nasıl bir güvenlik sağlıyorsunuz?') }}
          </button>
         </h2>
         <div aria-labelledby="headingTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample" id="collapseTwo">
          <div class="accordion-body">
-          Ağ sınırında Fortinet UTM güvenlik duvarları ile tehditleri engelleyip, içeride Veeam immutable (değiştirilemez) yedekleme mimarisi kuruyoruz. Böylece hackerlar sisteminizi ele geçirse dahi yedeklerinizi silemezler ve veri kaybetmeden hızlıca geri dönebiliriz.
+          {{ settings.faq2_a|default('Ağ sınırında Fortinet UTM güvenlik duvarları ile tehditleri engelleyip, içeride Veeam immutable (değiştirilemez) yedekleme mimarisi kuruyoruz. Böylece hackerlar sisteminizi ele geçirse dahi yedeklerinizi silemezler ve veri kaybetmeden hızlıca geri dönebiliriz.') }}
          </div>
         </div>
        </div>
@@ -473,12 +486,12 @@
         <h2 class="accordion-header" id="headingThree">
          <button aria-controls="collapseThree" aria-expanded="false" class="accordion-button collapsed" data-bs-target="#collapseThree" data-bs-toggle="collapse" type="button">
           <span><i class="far fa-question"></i></span>
-          Bulut e-posta geçişlerinde e-postalarımız kesintiye uğrar mı?
+          {{ settings.faq3_q|default('Bulut e-posta geçişlerinde e-postalarımız kesintiye uğrar mı?') }}
          </button>
         </h2>
         <div aria-labelledby="headingThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample" id="collapseThree">
          <div class="accordion-body">
-          Hayır. MX kayıtlarınızı taşımadan önce tüm eski maillerinizi ve hesaplarınızı Microsoft 365 tarafında hazırlarız. Geçiş aşamasında e-posta alışverişi kesintisiz olarak devam eder ve kullanıcılarınız iş kaybı yaşamaz.
+          {{ settings.faq3_a|default('Hayır. MX kayıtlarınızı taşımadan önce tüm eski maillerinizi ve hesaplarınızı Microsoft 365 tarafında hazırlarız. Geçiş aşamasında e-posta alışverişi kesintisiz olarak devam eder ve kullanıcılarınız iş kaybı yaşamaz.') }}
          </div>
         </div>
        </div>
@@ -490,7 +503,9 @@
  </div>
 </div>
 <!-- faq area end -->
+{% endif %}
 
+{% if settings.show_testimonials is not defined or settings.show_testimonials != '0' %}
 <!-- testimonial-area -->
 <div class="testimonial-area py-80">
  <div class="container">
@@ -498,16 +513,37 @@
    <div class="col-lg-7 mx-auto wow fadeInDown" data-wow-delay=".25s" data-wow-duration="1s">
     <div class="site-heading text-center">
      <span class="site-title-tagline">
-      <i class="fas fa-bring-forward"></i> Referans Yorumları
+      <i class="fas fa-bring-forward"></i> {{ settings.testimonial_tagline|default('Referans Yorumları') }}
      </span>
      <h2 class="site-title text-white">
-      İş Ortaklarımız <span>Bizim İçin</span> Ne Diyor?
+      {{ m.hl_title(settings.testimonial_title|default('İş Ortaklarımız Bizim İçin Ne Diyor?'), settings.testimonial_title_hl|default('Bizim İçin')) }}
      </h2>
      <div class="heading-divider"></div>
     </div>
    </div>
   </div>
   <div class="testimonial-slider owl-carousel owl-theme wow fadeInUp" data-wow-delay=".25s" data-wow-duration="1s">
+   {% if testimonials %}
+    {% for t in testimonials %}
+   <div class="testimonial-single">
+    <div class="testimonial-content">
+     <div class="testimonial-author-img">
+      <img alt="{{ t.name }}" src="{{ t.avatar_url ? '/' ~ t.avatar_url : '/assets/img/01_6.jpg' }}"/>
+     </div>
+     <div class="testimonial-author-info">
+      <h4>{{ t.name }}</h4>
+      <p>{{ t.title }}</p>
+     </div>
+    </div>
+    <div class="testimonial-quote">
+     <p>{{ t.quote }}</p>
+     <div class="testimonial-quote-icon">
+      <img alt="" src="/assets/img/quote.svg"/>
+     </div>
+    </div>
+   </div>
+    {% endfor %}
+   {% else %}
    <div class="testimonial-single">
     <div class="testimonial-content">
      <div class="testimonial-author-img">
@@ -519,9 +555,7 @@
      </div>
     </div>
     <div class="testimonial-quote">
-     <p>
-      E-posta altyapımızın Microsoft 365 bulutuna taşınması sürecini hiçbir mail kaybı ve kesinti yaşamadan yönettiler. Kendilerine siber güvenlik ve sunucu yönetimindeki profesyonellikleri için teşekkür ederiz.
-     </p>
+     <p>E-posta altyapımızın Microsoft 365 bulutuna taşınması sürecini hiçbir mail kaybı ve kesinti yaşamadan yönettiler. Kendilerine siber güvenlik ve sunucu yönetimindeki profesyonellikleri için teşekkür ederiz.</p>
      <div class="testimonial-quote-icon">
       <img alt="" src="/assets/img/quote.svg"/>
      </div>
@@ -538,19 +572,20 @@
      </div>
     </div>
     <div class="testimonial-quote">
-     <p>
-      Şirket sunucularımızın sanallaştırılması ve Veeam ile otomatik yedekleme sistemlerinin kurulması sonrasında iş sürekliliğimiz tam garanti altına alındı. Mikrop Bilgisayar, bilişimde güvendiğimiz tek iş ortağımızdır.
-     </p>
+     <p>Şirket sunucularımızın sanallaştırılması ve Veeam ile otomatik yedekleme sistemlerinin kurulması sonrasında iş sürekliliğimiz tam garanti altına alındı. Mikrop Bilgisayar, bilişimde güvendiğimiz tek iş ortağımızdır.</p>
      <div class="testimonial-quote-icon">
       <img alt="" src="/assets/img/quote.svg"/>
      </div>
     </div>
    </div>
+   {% endif %}
   </div>
  </div>
 </div>
 <!-- testimonial-area end -->
+{% endif %}
 
+{% if settings.show_blog is not defined or settings.show_blog != '0' %}
 <!-- blog-area -->
 <div class="blog-area py-120">
  <div class="container">
@@ -558,10 +593,10 @@
    <div class="col-lg-6 mx-auto wow fadeInDown" data-wow-delay=".25s" data-wow-duration="1s">
     <div class="site-heading text-center">
      <span class="site-title-tagline">
-      <i class="fas fa-bring-forward"></i> Blogumuz
+      <i class="fas fa-bring-forward"></i> {{ settings.blog_tagline|default('Blogumuz') }}
      </span>
      <h2 class="site-title">
-      Son Yayınlanan <span>Yazılarımız</span>
+      {{ m.hl_title(settings.blog_title|default('Son Yayınlanan Yazılarımız'), settings.blog_title_hl|default('Yazılarımız')) }}
      </h2>
      <div class="heading-divider"></div>
     </div>
@@ -611,6 +646,7 @@
  </div>
 </div>
 <!-- blog-area end -->
+{% endif %}
 
 <!-- partner area -->
 <div class="partner-area bg pt-50 pb-50">

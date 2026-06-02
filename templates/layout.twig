@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="{% block meta_description %}{{ settings.site_description }}{% endblock %}" name="description"/>
+  <meta content="{% block meta_keywords %}{{ settings.site_keywords }}{% endblock %}" name="keywords"/>
+  
+  <title>{% block title %}{{ settings.site_title }}{% endblock %}</title>
+  
+  <link href="/assets/img/favicon.png" rel="icon" type="image/x-icon"/>
+  
+  <!-- CSS assets -->
+  <link href="/assets/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="/assets/css/all-fontawesome.min.css" rel="stylesheet"/>
+  <link href="/assets/css/animate.min.css" rel="stylesheet"/>
+  <link href="/assets/css/magnific-popup.min.css" rel="stylesheet"/>
+  <link href="/assets/css/owl.carousel.min.css" rel="stylesheet"/>
+  <link href="/assets/css/style.css" rel="stylesheet"/>
+  {% block styles %}{% endblock %}
+ </head>
+ <body>
+  <!-- preloader -->
+  <div class="preloader">
+   <div class="loader-ripple">
+    <div></div>
+    <div></div>
+   </div>
+  </div>
+  
+  <!-- header area -->
+  <header class="header">
+   <!-- header-top -->
+   <div class="header-top">
+    <div class="container">
+     <div class="header-top-wrap">
+      <div class="header-top-left">
+       <div class="header-top-social">
+        <span>Bizi Takip Edin:</span>
+        {% if settings.facebook %}<a href="{{ settings.facebook }}"><i class="fab fa-facebook-f"></i></a>{% endif %}
+        {% if settings.twitter %}<a href="{{ settings.twitter }}"><i class="fab fa-x-twitter"></i></a>{% endif %}
+        {% if settings.instagram %}<a href="{{ settings.instagram }}"><i class="fab fa-instagram"></i></a>{% endif %}
+        {% if settings.linkedin %}<a href="{{ settings.linkedin }}"><i class="fab fa-linkedin-in"></i></a>{% endif %}
+       </div>
+      </div>
+      <div class="header-top-right">
+       <div class="header-top-contact">
+        <ul>
+         {% if settings.phone %}
+         <li>
+          <div class="header-top-contact-info">
+           <a href="tel:{{ settings.phone|replace({' ': '', '(': '', ')': '', '-': ''}) }}">
+            <i class="far fa-phone-volume"></i>
+            {{ settings.phone }}
+           </a>
+          </div>
+         </li>
+         {% endif %}
+         {% if settings.email %}
+         <li>
+          <div class="header-top-contact-info">
+           <a href="mailto:{{ settings.email }}">
+            <i class="far fa-envelopes"></i>
+            {{ settings.email }}
+           </a>
+          </div>
+         </li>
+         {% endif %}
+         {% if settings.working_hours %}
+         <li>
+          <div class="header-top-contact-info">
+           <a href="#">
+            <i class="far fa-clock"></i>
+            {{ settings.working_hours }}
+           </a>
+          </div>
+         </li>
+         {% endif %}
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <!-- navbar -->
+   <div class="main-navigation">
+    <nav class="navbar navbar-expand-lg">
+     <div class="container position-relative">
+      <a class="navbar-brand" href="/">
+       <img alt="logo" src="{{ settings.logo ? '/' ~ settings.logo : '/assets/img/logo.png' }}"/>
+      </a>
+      <div class="mobile-menu-right">
+       <div class="mobile-menu-btn">
+        <a class="nav-right-link search-box-outer" href="#">
+         <i class="far fa-search"></i>
+        </a>
+       </div>
+       <button aria-controls="offcanvasNavbar" aria-label="Menüyü Aç" class="navbar-toggler" data-bs-target="#offcanvasNavbar" data-bs-toggle="offcanvas" type="button">
+        <span></span>
+        <span></span>
+        <span></span>
+       </button>
+      </div>
+      
+      <div aria-labelledby="offcanvasNavbarLabel" class="offcanvas offcanvas-start" id="offcanvasNavbar" tabindex="-1">
+       <div class="offcanvas-header">
+        <a class="offcanvas-brand" href="/" id="offcanvasNavbarLabel">
+         <img alt="logo" src="{{ settings.logo ? '/' ~ settings.logo : '/assets/img/logo.png' }}"/>
+        </a>
+        <button aria-label="Kapat" class="btn-close" data-bs-dismiss="offcanvas" type="button"></button>
+       </div>
+       <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-end flex-grow-1">
+         {% if nav_menu %}
+          {% for item in nav_menu %}
+           {% if item.visible %}
+            {% if item.type is defined and item.type == 'dropdown' %}
+         <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">{{ item.label }}</a>
+          <ul class="dropdown-menu fade-down">
+           <li><a class="dropdown-item" href="/kurumsal/hakkimizda">Hakkımızda</a></li>
+           <li><a class="dropdown-item" href="/kurumsal/misyon-vizyon">Misyon & Vizyon</a></li>
+           <li><a class="dropdown-item" href="/kurumsal/kvkk">KVKK Politikası</a></li>
+           <li><a class="dropdown-item" href="/kurumsal/cerez-politikasi">Çerez Politikası</a></li>
+          </ul>
+         </li>
+            {% else %}
+         <li class="nav-item">
+          <a class="nav-link" href="{{ item.url }}">{{ item.label }}</a>
+         </li>
+            {% endif %}
+           {% endif %}
+          {% endfor %}
+         {% else %}
+         <li class="nav-item">
+          <a class="nav-link" href="/">Anasayfa</a>
+         </li>
+         <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Kurumsal</a>
+          <ul class="dropdown-menu fade-down">
+           <li><a class="dropdown-item" href="/kurumsal/hakkimizda">Hakkımızda</a></li>
+           <li><a class="dropdown-item" href="/kurumsal/misyon-vizyon">Misyon & Vizyon</a></li>
+           <li><a class="dropdown-item" href="/kurumsal/kvkk">KVKK Politikası</a></li>
+           <li><a class="dropdown-item" href="/kurumsal/cerez-politikasi">Çerez Politikası</a></li>
+          </ul>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="/hizmetler">Hizmetlerimiz</a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="/urunler">Ürünler & Çözümler</a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="/blog">Blog & Duyurular</a>
+         </li>
+         <li class="nav-item">
+          <a class="nav-link" href="/iletisim">İletişim</a>
+         </li>
+         {% endif %}
+        </ul>
+        
+        <div class="nav-right">
+         <div class="nav-btn">
+          <a class="theme-btn" href="/iletisim">
+           Teklif Al
+           <i class="fas fa-arrow-right"></i>
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </nav>
+   </div>
+  </header>
+  
+  <!-- Content flash messages -->
+  {% if session.flash %}
+  <div class="container mt-4">
+   <div class="alert alert-{{ session.flash.type }} alert-dismissible fade show" role="alert">
+    {{ session.flash.message|raw }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+   </div>
+  </div>
+  {% endif %}
+
+  <!-- main content -->
+  <main class="main">
+   {% block content %}{% endblock %}
+  </main>
+  
+  <!-- footer area -->
+  <footer class="footer-area footer-bg">
+   <div class="footer-widget">
+    <div class="container">
+     <div class="row footer-widget-wrap pt-100 pb-70">
+      <div class="col-md-6 col-lg-4">
+       <div class="footer-widget-box about-us">
+        <a class="footer-logo" href="/">
+         <img alt="logo" src="{{ settings.logo_light ? '/' ~ settings.logo_light : '/assets/img/logo-light.png' }}"/>
+        </a>
+        <p class="mb-4">
+         Mikrop Bilgisayar, kurumsal bilişim ve iletişim altyapılarında yüksek performanslı, güvenilir ve yenilikçi çözümler sunar.
+        </p>
+        <ul class="footer-contact">
+         {% if settings.phone %}
+         <li>
+          <a href="tel:{{ settings.phone|replace({' ': '', '(': '', ')': '', '-': ''}) }}">
+           <i class="far fa-phone"></i>
+           {{ settings.phone }}
+          </a>
+         </li>
+         {% endif %}
+         {% if settings.address %}
+         <li>
+          <i class="far fa-map-marker-alt"></i>
+          {{ settings.address }}
+         </li>
+         {% endif %}
+         {% if settings.email %}
+         <li>
+          <a href="mailto:{{ settings.email }}">
+           <i class="far fa-envelope"></i>
+           {{ settings.email }}
+          </a>
+         </li>
+         {% endif %}
+        </ul>
+       </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+       <div class="footer-widget-box list">
+        <h4 class="footer-widget-title">Hızlı Bağlantılar</h4>
+        <ul class="footer-list">
+         <li><a href="/kurumsal/hakkimizda"><i class="fas fa-dot-circle"></i> Hakkımızda</a></li>
+         <li><a href="/kurumsal/misyon-vizyon"><i class="fas fa-dot-circle"></i> Misyon & Vizyon</a></li>
+         <li><a href="/kurumsal/kvkk"><i class="fas fa-dot-circle"></i> KVKK Politikası</a></li>
+         <li><a href="/kurumsal/cerez-politikasi"><i class="fas fa-dot-circle"></i> Çerez Politikası</a></li>
+         <li><a href="/iletisim"><i class="fas fa-dot-circle"></i> İletişim</a></li>
+        </ul>
+       </div>
+      </div>
+      <div class="col-md-6 col-lg-2">
+       <div class="footer-widget-box list">
+        <h4 class="footer-widget-title">Kurumsal Sayfalar</h4>
+        <ul class="footer-list">
+         <li><a href="/hizmetler"><i class="fas fa-dot-circle"></i> Hizmetlerimiz</a></li>
+         <li><a href="/urunler"><i class="fas fa-dot-circle"></i> Çözümlerimiz</a></li>
+         <li><a href="/blog"><i class="fas fa-dot-circle"></i> Güncel Blog</a></li>
+        </ul>
+       </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+       <div class="footer-widget-box list">
+        <h4 class="footer-widget-title">Bülten</h4>
+        <div class="footer-newsletter">
+         <p>En son teknoloji haberleri ve sistem duyuruları için bültenimize abone olun.</p>
+         <div class="subscribe-form">
+          <form id="newsletterForm" action="/bulten/abone" method="POST">
+           <input id="newsletterEmail" class="form-control" placeholder="E-posta Adresiniz" required type="email" name="email"/>
+           <button class="theme-btn" type="submit">
+            Kaydol
+            <i class="far fa-paper-plane"></i>
+           </button>
+          </form>
+          <div id="newsletterMsg" class="mt-2 small" style="display:none;"></div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="container">
+    <div class="copyright">
+     <div class="row">
+      <div class="col-md-6 align-self-center">
+       <p class="copyright-text">
+        © Telif Hakkı {{ "now"|date("Y") }} <a href="/">Mikrop Bilgisayar</a>. Tüm Hakları Saklıdır.
+       </p>
+      </div>
+      <div class="col-md-6 align-self-center">
+       <ul class="footer-social">
+        {% if settings.facebook %}<li><a href="{{ settings.facebook }}"><i class="fab fa-facebook-f"></i></a></li>{% endif %}
+        {% if settings.twitter %}<li><a href="{{ settings.twitter }}"><i class="fab fa-x-twitter"></i></a></li>{% endif %}
+        {% if settings.linkedin %}<li><a href="{{ settings.linkedin }}"><i class="fab fa-linkedin-in"></i></a></li>{% endif %}
+        {% if settings.instagram %}<li><a href="{{ settings.instagram }}"><i class="fab fa-instagram"></i></a></li>{% endif %}
+       </ul>
+      </div>
+     </div>
+    </div>
+   </div>
+  </footer>
+  
+  <a href="#" id="scroll-top"><i class="far fa-angle-up"></i></a>
+  
+  <!-- Newsletter subscribe -->
+  <script>
+  (function () {
+   var form = document.getElementById('newsletterForm');
+   if (!form) return;
+   form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('newsletterEmail').value;
+    var msg   = document.getElementById('newsletterMsg');
+    fetch('/bulten/abone', {
+     method: 'POST',
+     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+     body: 'email=' + encodeURIComponent(email)
+    })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+     msg.style.display = 'block';
+     msg.style.color = data.success ? '#4ade80' : '#f87171';
+     msg.textContent = data.message;
+     if (data.success) {
+      document.getElementById('newsletterEmail').value = '';
+      setTimeout(function () { msg.style.display = 'none'; }, 4000);
+     }
+    })
+    .catch(function () {
+     msg.style.display = 'block';
+     msg.style.color = '#f87171';
+     msg.textContent = 'Bir hata oluştu, lütfen tekrar deneyin.';
+    });
+   });
+  })();
+  </script>
+
+  <!-- JS assets -->
+  <script src="/assets/js/jquery-3.7.1.min.js"></script>
+  <script src="/assets/js/modernizr.min.js"></script>
+  <script src="/assets/js/bootstrap.bundle.min.js"></script>
+  <script src="/assets/js/imagesloaded.pkgd.min.js"></script>
+  <script src="/assets/js/jquery.magnific-popup.min.js"></script>
+  <script src="/assets/js/isotope.pkgd.min.js"></script>
+  <script src="/assets/js/jquery.appear.min.js"></script>
+  <script src="/assets/js/jquery.easing.min.js"></script>
+  <script src="/assets/js/owl.carousel.min.js"></script>
+  <script src="/assets/js/counter-up.js"></script>
+  <script src="/assets/js/masonry.pkgd.min.js"></script>
+  <script src="/assets/js/wow.min.js"></script>
+  <script src="/assets/js/main.js"></script>
+  {% block scripts %}{% endblock %}
+ </body>
+</html>

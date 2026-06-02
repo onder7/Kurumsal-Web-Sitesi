@@ -1,0 +1,148 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}{{ page.title }} - Düzenle{% endblock %}
+{% block page_header %}Sayfa Düzenle{% endblock %}
+
+{% block styles %}
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs5.min.css" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <a href="/admin/pages" class="btn btn-outline-secondary btn-sm">
+        <i class="fas fa-arrow-left me-1"></i> Sayfa Listesine Dön
+    </a>
+    <a href="/kurumsal/{{ page.slug }}" target="_blank" class="btn btn-outline-info btn-sm ms-2">
+        <i class="fas fa-external-link-alt me-1"></i> Sayfayı Görüntüle
+    </a>
+</div>
+
+<form action="/admin/pages/{{ page.id }}/edit" method="POST" enctype="multipart/form-data">
+    <div class="row g-4">
+
+        {# Sol kolon: başlık + içerik #}
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header fw-semibold">
+                    <i class="fas fa-file-alt me-2 text-primary"></i>
+                    {{ page.title }}
+                    <span class="text-muted small ms-2 font-monospace">/kurumsal/{{ page.slug }}</span>
+                </div>
+                <div class="card-body p-4">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Sayfa Başlığı</label>
+                        <input type="text" class="form-control" name="title" value="{{ page.title }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Sayfa İçeriği</label>
+                        <textarea id="page_content" name="content">{{ page.content }}</textarea>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        {# Sağ kolon: görseller + ayarlar #}
+        <div class="col-lg-4">
+
+            {# Birinci Görsel #}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header fw-semibold"><i class="fas fa-image me-2 text-success"></i> Ana Görsel (Sol Büyük)</div>
+                <div class="card-body p-4">
+                    {% if page.image_1 %}
+                    <div class="mb-3 text-center">
+                        <img src="/{{ page.image_1 }}" alt="Mevcut görsel"
+                             class="img-fluid rounded border" style="max-height:160px; object-fit:cover;">
+                        <div class="form-text mt-1">Mevcut görsel</div>
+                    </div>
+                    {% endif %}
+                    <input type="file" class="form-control" name="image_1"
+                           accept="image/jpeg,image/png,image/gif,image/webp"
+                           onchange="previewImage(this,'prev1')">
+                    <div class="form-text">JPG, PNG, WEBP — maks. 5MB</div>
+                    <div id="prev1" class="mt-2 text-center" style="display:none;">
+                        <img src="" class="img-fluid rounded border" style="max-height:140px; object-fit:cover;">
+                        <div class="form-text">Yeni görsel önizlemesi</div>
+                    </div>
+                </div>
+            </div>
+
+            {# İkinci Görsel #}
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header fw-semibold"><i class="fas fa-image me-2 text-info"></i> İkinci Görsel (Sağ Alt)</div>
+                <div class="card-body p-4">
+                    {% if page.image_2 %}
+                    <div class="mb-3 text-center">
+                        <img src="/{{ page.image_2 }}" alt="Mevcut görsel"
+                             class="img-fluid rounded border" style="max-height:160px; object-fit:cover;">
+                        <div class="form-text mt-1">Mevcut görsel</div>
+                    </div>
+                    {% endif %}
+                    <input type="file" class="form-control" name="image_2"
+                           accept="image/jpeg,image/png,image/gif,image/webp"
+                           onchange="previewImage(this,'prev2')">
+                    <div class="form-text">JPG, PNG, WEBP — maks. 5MB</div>
+                    <div id="prev2" class="mt-2 text-center" style="display:none;">
+                        <img src="" class="img-fluid rounded border" style="max-height:140px; object-fit:cover;">
+                        <div class="form-text">Yeni görsel önizlemesi</div>
+                    </div>
+                </div>
+            </div>
+
+            {# Yayın Ayarları #}
+            <div class="card border-0 shadow-sm">
+                <div class="card-header fw-semibold"><i class="fas fa-cog me-2 text-secondary"></i> Yayın Ayarları</div>
+                <div class="card-body p-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="is_active" value="1" id="is_active"
+                               {% if page.is_active %}checked{% endif %}>
+                        <label class="form-check-label" for="is_active">Sayfa Aktif (Yayında)</label>
+                    </div>
+                </div>
+                <div class="card-footer bg-light d-flex justify-content-end gap-2">
+                    <a href="/admin/pages" class="btn btn-outline-secondary">İptal</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i> Kaydet
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/summernote-bs5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.9.0/dist/lang/summernote-tr-TR.min.js"></script>
+<script>
+$(document).ready(function () {
+    $('#page_content').summernote({
+        lang: 'tr-TR',
+        height: 500,
+        toolbar: [
+            ['style',  ['style']],
+            ['font',   ['bold', 'italic', 'underline', 'strikethrough', 'clear']],
+            ['color',  ['color']],
+            ['para',   ['ul', 'ol', 'paragraph']],
+            ['table',  ['table']],
+            ['insert', ['link', 'picture', 'hr']],
+            ['view',   ['fullscreen', 'codeview', 'undo', 'redo']]
+        ]
+    });
+});
+
+function previewImage(input, previewId) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        const wrap = document.getElementById(previewId);
+        wrap.querySelector('img').src = e.target.result;
+        wrap.style.display = 'block';
+    };
+    reader.readAsDataURL(input.files[0]);
+}
+</script>
+{% endblock %}

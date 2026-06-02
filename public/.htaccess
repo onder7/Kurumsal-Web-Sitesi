@@ -1,0 +1,46 @@
+# Prevent directory listing
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Handle Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# ──────────────────────────────────────────
+# Security Headers
+# ──────────────────────────────────────────
+<IfModule mod_headers.c>
+    # Clickjacking koruması
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # MIME sniffing koruması
+    Header always set X-Content-Type-Options "nosniff"
+    # XSS filtresi (eski tarayıcılar için)
+    Header always set X-XSS-Protection "1; mode=block"
+    # Referrer politikası
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Permissions
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+    # Sunucu sürümünü gizle
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+</IfModule>
+
+# ──────────────────────────────────────────
+# Hassas dosya erişimini engelle (Apache 2.4 Güncellemesi)
+# ──────────────────────────────────────────
+<FilesMatch "\.(db|sqlite|sql|env|log|sh|bak|ini)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^(composer\.(json|lock)|README\.md|\.gitignore)$">
+    Require all denied
+</FilesMatch>

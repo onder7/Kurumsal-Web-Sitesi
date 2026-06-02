@@ -1,0 +1,126 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Mesajlar{% endblock %}
+{% block page_header %}Gelen Kutusu{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+        <h5 class="mb-0 text-dark font-weight-bold"><i class="far fa-envelope-open me-2 text-primary"></i> İletişim Formu Mesajları</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th style="width: 200px;">Gönderen</th>
+                        <th style="width: 150px;">Telefon</th>
+                        <th>Konu & Mesaj</th>
+                        <th style="width: 150px;">Tarih</th>
+                        <th style="width: 120px;">Durum</th>
+                        <th class="text-end" style="width: 150px;">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if messages|length > 0 %}
+                        {% for msg in messages %}
+                        <tr class="{% if not msg.is_read %}table-light font-weight-bold{% endif %}">
+                            <td>
+                                <div class="font-weight-bold">{{ msg.full_name }}</div>
+                                <small class="text-muted"><a href="mailto:{{ msg.email }}" class="text-decoration-none text-muted">{{ msg.email }}</a></small>
+                            </td>
+                            <td>
+                                <span class="text-nowrap">{{ msg.phone ?: '-' }}</span>
+                            </td>
+                            <td>
+                                <div class="font-weight-bold text-truncate" style="max-width: 300px;">{{ msg.subject }}</div>
+                                <div class="text-muted text-truncate" style="max-width: 400px; font-size: 0.85rem;">{{ msg.message }}</div>
+                            </td>
+                            <td>
+                                <small>{{ msg.created_at|date("d.m.Y H:i:s") }}</small>
+                            </td>
+                            <td>
+                                {% if msg.is_read %}
+                                    <span class="badge bg-success bg-opacity-10 text-success"><i class="fas fa-check me-1"></i> Okundu</span>
+                                {% else %}
+                                    <span class="badge bg-danger bg-opacity-10 text-danger"><i class="fas fa-envelope me-1"></i> Yeni</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-light text-primary" data-bs-toggle="modal" data-bs-target="#msgModal{{ msg.id }}" title="Detay">
+                                        <i class="far fa-eye"></i> Detay
+                                    </button>
+                                    {% if not msg.is_read %}
+                                        <a href="/admin/messages/{{ msg.id }}/read" class="btn btn-sm btn-light text-success" title="Okundu İşaretle">
+                                            <i class="far fa-check-circle"></i>
+                                        </a>
+                                    {% endif %}
+                                    <a href="/admin/messages/{{ msg.id }}/delete" onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?')" class="btn btn-sm btn-light text-danger" title="Sil">
+                                        <i class="far fa-trash-alt"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Message Detail Modal -->
+                                <div class="modal fade text-start" id="msgModal{{ msg.id }}" tabindex="-1" aria-labelledby="msgModalLabel{{ msg.id }}" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content" style="border-radius: 12px; border: none; overflow: hidden;">
+                                            <div class="modal-header bg-light">
+                                                <h6 class="modal-title font-weight-bold" id="msgModalLabel{{ msg.id }}">
+                                                    <i class="far fa-envelope-open me-2 text-primary"></i> Mesaj Detayı
+                                                </h6>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                                            </div>
+                                            <div class="modal-body p-4">
+                                                <div class="mb-3">
+                                                    <strong class="text-muted d-block" style="font-size: 0.75rem;">GÖNDEREN</strong>
+                                                    <span class="text-dark">{{ msg.full_name }}</span>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <div class="col-6">
+                                                        <strong class="text-muted d-block" style="font-size: 0.75rem;">E-POSTA</strong>
+                                                        <a href="mailto:{{ msg.email }}" class="text-primary text-decoration-none">{{ msg.email }}</a>
+                                                    </div>
+                                                    <div class="col-6">
+                                                        <strong class="text-muted d-block" style="font-size: 0.75rem;">TELEFON</strong>
+                                                        <span>{{ msg.phone ?: '-' }}</span>
+                                                    </div>
+                                                </div>
+                                                <div class="mb-3">
+                                                    <strong class="text-muted d-block" style="font-size: 0.75rem;">KONU</strong>
+                                                    <span class="text-dark">{{ msg.subject }}</span>
+                                                </div>
+                                                <div class="mb-3 p-3 bg-light rounded-3">
+                                                    <strong class="text-muted d-block mb-1" style="font-size: 0.75rem;">MESAJ</strong>
+                                                    <p class="mb-0 text-dark" style="white-space: pre-line; line-height: 1.6;">{{ msg.message }}</p>
+                                                </div>
+                                                <div class="text-muted" style="font-size: 0.8rem;">
+                                                    <i class="far fa-clock me-1"></i> Gönderim Tarihi: {{ msg.created_at|date("d.m.Y H:i:s") }}
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer bg-light border-0">
+                                                {% if not msg.is_read %}
+                                                    <a href="/admin/messages/{{ msg.id }}/read" class="btn btn-success"><i class="fas fa-check me-1"></i> Okundu Olarak İşaretle</a>
+                                                {% endif %}
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Kapat</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-5">
+                                <i class="far fa-folder-open fa-3x d-block mb-3 text-muted"></i>
+                                Gelen kutunuzda herhangi bir mesaj bulunmuyor.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

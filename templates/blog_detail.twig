@@ -1,0 +1,71 @@
+{% extends "layout.twig" %}
+
+{% block title %}{{ post.title }} | {{ settings.site_title }}{% endblock %}
+
+{% block content %}
+<!-- breadcrumb -->
+<div class="site-breadcrumb" style="background: url(/assets/img/bg.jpg); background-size: cover; background-position: center; padding: 80px 0; position: relative;">
+ <div class="container text-center">
+  <h2 class="breadcrumb-title text-white" style="font-size: 36px; font-weight: 700; margin-bottom: 10px;">{{ post.title }}</h2>
+  <ul class="breadcrumb-menu list-unstyled d-flex justify-content-center m-0" style="gap: 10px;">
+   <li><a href="/" class="text-white">Anasayfa</a></li>
+   <li class="text-white-50">/</li>
+   <li><a href="/blog" class="text-white">Blog & Duyurular</a></li>
+   <li class="text-white-50">/</li>
+   <li class="text-primary">{{ post.title }}</li>
+  </ul>
+ </div>
+</div>
+<!-- breadcrumb end -->
+
+<!-- blog detail -->
+<div class="blog-details py-120 bg-light">
+ <div class="container">
+  <div class="row">
+   <!-- Main Content -->
+   <div class="col-lg-8">
+    <div class="blog-details-wrap bg-white p-4 p-md-5 rounded shadow-sm">
+     <div class="blog-details-img mb-30 text-center overflow-hidden rounded">
+      <img alt="{{ post.title }}" src="/{{ post.image_url }}" class="w-100" style="max-height: 400px; object-fit: cover;"/>
+     </div>
+     <div class="blog-details-content">
+      <div class="blog-item-meta text-muted mb-20 d-flex gap-3" style="font-size: 14px;">
+       <span><i class="far fa-calendar-alt"></i> {{ post.created_at|date("d.m.Y") }}</span>
+       <span><i class="far fa-user-circle"></i> Yazar: Mikrop</span>
+       <span><i class="far fa-eye"></i> {{ post.view_count }} Okunma</span>
+      </div>
+      <h3 class="mb-30" style="font-weight: 700;">{{ post.title }}</h3>
+      <div class="blog-body-text" style="font-size: 16px; line-height: 1.8; color: #444;">
+       {{ post.content|raw }}
+      </div>
+     </div>
+    </div>
+   </div>
+   
+   <!-- Sidebar -->
+   <div class="col-lg-4">
+    <div class="blog-sidebar bg-white p-4 rounded shadow-sm">
+     <h4 class="mb-20 text-dark border-bottom pb-2">Son Paylaşımlar</h4>
+     <ul class="recent-posts list-unstyled m-0">
+      {% for other in recent_blogs %}
+       {% if other.id != post.id %}
+        <li class="mb-20 d-flex align-items-center">
+         <div class="recent-img me-3 overflow-hidden rounded" style="width: 80px; height: 60px; flex-shrink: 0;">
+          <img src="/{{ other.image_url }}" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+         </div>
+         <div class="recent-info">
+          <h5 class="m-0" style="font-size: 14px; font-weight: 600; line-height: 1.4;">
+           <a href="/blog/{{ other.slug }}" class="text-dark text-hover-primary text-decoration-none">{{ other.title }}</a>
+          </h5>
+          <span class="text-muted" style="font-size: 11px;"><i class="far fa-calendar-alt"></i> {{ other.created_at|date("d.m.Y") }}</span>
+         </div>
+        </li>
+       {% endif %}
+      {% endfor %}
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+{% endblock %}

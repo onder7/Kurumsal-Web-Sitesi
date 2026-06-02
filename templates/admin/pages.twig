@@ -1,0 +1,52 @@
+{% extends 'admin/layout.twig' %}
+
+{% block title %}Kurumsal Sayfalar{% endblock %}
+{% block page_header %}Kurumsal Sayfalar{% endblock %}
+
+{% block content %}
+<div class="card border-0 shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="fas fa-file-alt me-2 text-primary"></i> Kurumsal Sayfalar</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Sayfa Başlığı</th>
+                    <th>URL</th>
+                    <th>Durum</th>
+                    <th>Son Güncelleme</th>
+                    <th class="text-end">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for page in pages %}
+                <tr>
+                    <td class="text-muted">{{ page.id }}</td>
+                    <td class="fw-semibold">{{ page.title }}</td>
+                    <td>
+                        <a href="/kurumsal/{{ page.slug }}" target="_blank" class="text-muted small">
+                            /kurumsal/{{ page.slug }} <i class="fas fa-external-link-alt fa-xs"></i>
+                        </a>
+                    </td>
+                    <td>
+                        {% if page.is_active %}
+                            <span class="badge bg-success">Aktif</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Pasif</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted small">{{ page.updated_at ?? '-' }}</td>
+                    <td class="text-end">
+                        <a href="/admin/pages/{{ page.id }}/edit" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-edit me-1"></i> Düzenle
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
